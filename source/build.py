@@ -49,6 +49,16 @@ BLOBS = {
     "29f73790d5706ff6c6ab9c29c78097bc": "sonneur.jpg",
     "25915005d56d9dd55baef2cd371c6637": "tortue.jpg",
     "3dd7b28576a1a2533d753476807b5321": "vautour.jpg",
+    "bfb9838651fa6632ff880c5024705fcb": "trace-grandduc-pelote.jpg",
+    "e66ad1667dda9440e9ed5651719ff60d": "trace-pelote-contenu.jpg",
+    "f96fadd59db05b6def7852b91d643d4f": "trace-castor-arbre.jpg",
+    "c593e1752e488ff3ffe237cb0d29339f": "trace-ecureuil-cones.jpg",
+    "a74fc3ca51023bb4bf38e6235b22403e": "trace-ecureuil-noisette.jpg",
+    "90fad8bcc45333beb805839fb74504f3": "trace-sanglier-boutis.jpg",
+    "600c373e52cdc89e2c206f6a3b721775": "trace-castor-hutte.jpg",
+    "25144587837389a22db738896021b04a": "trace-marmotte-terrier.jpg",
+    "8df7e650680290145b24cb72b95e1f25": "trace-sanglier-souille.jpg",
+    "f95356f3d2c0de06b594b18f564e4889": "trace-cerf-bois.jpg",
 }
 
 used = set()

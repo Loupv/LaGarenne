@@ -47,6 +47,7 @@ details summary{cursor:pointer}
         <button onClick="{{goIndiv}}" aria-current="{{navIndiv}}" style="{{navIndivStyle}}">Pensionnaires</button>
         <button onClick="{{goStats}}" aria-current="{{navStats}}" style="{{navStatsStyle}}">Espèces en chiffres</button>
         <button onClick="{{goQuiz}}" aria-current="{{navQuiz}}" style="{{navQuizStyle}}">Quiz</button>
+        <button onClick="{{goTraces}}" aria-current="{{navTraces}}" style="{{navTracesStyle}}">Traces</button>
         <button onClick="{{goCarnet}}" aria-current="{{navCarnet}}" style="{{navCarnetStyle}}">Mon carnet · {{seenCount}}/{{totalCount}}</button>
       </nav>
     </div>
@@ -66,6 +67,7 @@ details summary{cursor:pointer}
             <button onClick="{{goMap}}" style="background: #FFFFFF; color: #111C1C; border: 2px solid #111C1C; border-radius: 999px; padding: 10px 18px; min-height: 44px; font-size: 15px; font-weight: 700;">Le plan</button>
             <button onClick="{{goAnimals}}" style="background: #FFFFFF; color: #111C1C; border: 2px solid #111C1C; border-radius: 999px; padding: 10px 18px; min-height: 44px; font-size: 15px; font-weight: 700;">Les animaux</button>
             <button onClick="{{goQuiz}}" style="background: #E8A33D; color: #111C1C; border: 2px solid #E8A33D; border-radius: 999px; padding: 10px 18px; min-height: 44px; font-size: 15px; font-weight: 700;">Jouer au quiz</button>
+            <button onClick="{{goTraces}}" style="background: #FFFFFF; color: #111C1C; border: 2px solid #111C1C; border-radius: 999px; padding: 10px 18px; min-height: 44px; font-size: 15px; font-weight: 700;">Clé des traces</button>
           </div>
         </div>
         <div style="display: flex; gap: 12px; flex-wrap: wrap;">
@@ -639,6 +641,7 @@ details summary{cursor:pointer}
           <div style="flex: 1 1 320px; min-width: 0;">
             <h2 style="margin: 0; font-family: 'Lilita One', system-ui, sans-serif; font-weight: 400; font-size: 24px; letter-spacing: 0.5px;">Sur le terrain : indices de présence</h2>
             <p style="margin: 6px 0 0; font-size: 15px; color: #DCE6E1;">{{f.track}}</p>
+            <button onClick="{{goTraces}}" style="margin-top: 14px; background: #E8A33D; color: #111C1C; border: 0; border-radius: 999px; padding: 10px 18px; min-height: 44px; font-size: 15px; font-weight: 700;">Voir la clé des traces →</button>
           </div>
         </section>
 
@@ -690,6 +693,75 @@ details summary{cursor:pointer}
           </sc-for>
         </div>
       </section>
+    </main>
+  </sc-if>
+
+  <!-- ===================== CLÉ DES TRACES ===================== -->
+  <sc-if value="{{isTraces}}" hint-placeholder-val="{{false}}">
+    <section style="background: #3F7D58; color: #FFFFFF;">
+      <div style="max-width: 1200px; margin: 0 auto; padding: 40px 20px 36px;">
+        <h1 style="margin: 0; font-family: 'Lilita One', system-ui, sans-serif; font-weight: 400; font-size: 48px; line-height: 1.05; letter-spacing: 0.8px;">Clé des traces</h1>
+        <p style="margin: 12px 0 0; font-size: 18px; max-width: 680px; color: #EAF4EE;">Dans la nature, on voit rarement les animaux, mais ils laissent des indices. Regarde bien chaque indice et choisis qui est passé par là.</p>
+      </div>
+    </section>
+    <main style="max-width: 1200px; margin: 0 auto; padding: 28px 20px 120px; display: flex; flex-direction: column; gap: 24px;">
+      <div style="display: flex; flex-wrap: wrap; gap: 8px;" role="group" aria-label="Type d'indice">
+        <sc-for list="{{traceCats}}" as="c" hint-placeholder-count="5">
+          <button onClick="{{c.pick}}" aria-pressed="{{c.pressed}}" style="{{c.style}}">{{c.label}}</button>
+        </sc-for>
+      </div>
+      <section style="background: #111C1C; color: #FFFFFF; border-radius: 24px; padding: 20px 24px;">
+        <h2 style="margin: 0; font-family: 'Lilita One', system-ui, sans-serif; font-weight: 400; font-size: 22px; letter-spacing: 0.5px;">Les trois règles du pisteur</h2>
+        <ul style="margin: 10px 0 0; padding-left: 20px; font-size: 15px; color: #DCE6E1; line-height: 1.5;">
+          <li>On regarde, on ne touche pas : un indice déplacé ne raconte plus rien, et certains peuvent transmettre des parasites.</li>
+          <li>On ne suit pas une piste fraîche jusqu'au terrier ou au nid : l'animal a besoin de calme.</li>
+          <li>Un indice rare ? Une photo avec un objet à côté pour l'échelle, la date et le lieu. Une trace ne suffit presque jamais pour être sûr : c'est le garde-faune qui confirme.</li>
+        </ul>
+      </section>
+      <p role="status" style="margin: 0; font-weight: 700; font-size: 16px; color: #111C1C;">{{traceScore}}</p>
+      <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px;">
+        <sc-for list="{{traceCards}}" as="t" hint-placeholder-count="6">
+          <article style="background: #FFFFFF; border: 2px solid #111C1C; border-radius: 24px; overflow: hidden; display: flex; flex-direction: column;">
+            <div style="aspect-ratio: 4 / 3; background: #F6F3EA; display: flex; align-items: center; justify-content: center; border-bottom: 2px solid #111C1C;">
+              <sc-if value="{{t.hasImg}}" hint-placeholder-val="{{true}}">
+                <img src="{{t.img}}" alt="{{t.alt}}" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; display: block;">
+              </sc-if>
+              <sc-if value="{{t.hasSvg}}" hint-placeholder-val="{{false}}">
+                <svg width="150" height="150" viewBox="0 0 100 100" role="img" aria-label="{{t.alt}}"><path d="{{t.d}}" fill="#111C1C"></path></svg>
+              </sc-if>
+            </div>
+            <div style="padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 10px; flex: 1;">
+              <p style="margin: 0; font-size: 12px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: #2F6446;">{{t.kind}}{{t.size}}</p>
+              <h2 style="margin: 0; font-family: 'Lilita One', system-ui, sans-serif; font-weight: 400; font-size: 22px; line-height: 1.2; letter-spacing: 0.3px; color: #111C1C;">{{t.clue}}</h2>
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;" role="group" aria-label="Qui est passé par là ?">
+                <sc-for list="{{t.options}}" as="o" hint-placeholder-count="4">
+                  <button onClick="{{o.pick}}" aria-pressed="{{o.pressed}}" style="{{o.style}}">{{o.label}}</button>
+                </sc-for>
+              </div>
+              <sc-if value="{{t.open}}" hint-placeholder-val="{{false}}">
+                <div role="status" style="{{t.boxStyle}}">
+                  <p style="margin: 0; font-family: 'Lilita One', system-ui, sans-serif; font-size: 20px; color: #111C1C;">{{t.verdict}}</p>
+                  <p style="margin: 6px 0 0; font-size: 15px; line-height: 1.45; color: #111C1C;">{{t.answer}}</p>
+                  <sc-if value="{{t.hasWarn}}" hint-placeholder-val="{{false}}">
+                    <p style="margin: 8px 0 0; font-size: 14px; line-height: 1.4; color: #5A3D0B; background: #FBE9C8; border-radius: 12px; padding: 8px 10px;"><strong>Prudence :</strong> {{t.warn}}</p>
+                  </sc-if>
+                </div>
+                <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto;">
+                  <button onClick="{{t.goFiche}}" style="background: #3F7D58; color: #FFFFFF; border: 0; border-radius: 999px; padding: 10px 16px; min-height: 44px; font-size: 14px; font-weight: 700;">Voir la fiche</button>
+                  <button onClick="{{t.retry}}" style="background: #FFFFFF; color: #111C1C; border: 2px solid #111C1C; border-radius: 999px; padding: 10px 16px; min-height: 44px; font-size: 14px; font-weight: 700;">Rejouer</button>
+                </div>
+              </sc-if>
+              <sc-if value="{{t.hasImg}}" hint-placeholder-val="{{true}}">
+                <p style="margin: 0; font-size: 12px; color: #5B6472;">Photo : <a href="{{t.page}}" target="_blank" rel="noopener" style="color: #2F6446;">{{t.author}}</a>, {{t.lic}}, Wikimedia Commons (recadrée)</p>
+              </sc-if>
+              <sc-if value="{{t.hasSvg}}" hint-placeholder-val="{{false}}">
+                <p style="margin: 0; font-size: 12px; color: #5B6472;">Schéma simplifié, pas à l'échelle</p>
+              </sc-if>
+            </div>
+          </article>
+        </sc-for>
+      </div>
+      <p style="margin: 0; font-size: 14px; color: #5B6472;">Tu as trouvé un indice intéressant ? Chaque fiche explique où le signaler (bloc « Observer et signaler »).</p>
     </main>
   </sc-if>
 
@@ -3477,6 +3549,76 @@ function makeQuestion(mode) {
   return GEN_ESPECES[7]();
 }
 
+
+// ----- Clé des traces : dessins d'empreintes (un seul tracé par empreinte) et photos libres de Wikimedia Commons -----
+function tEl(cx, cy, rx, ry) { return "M" + (cx - rx) + " " + cy + "a" + rx + " " + ry + " 0 1 0 " + (2 * rx) + " 0a" + rx + " " + ry + " 0 1 0 " + (-2 * rx) + " 0Z"; }
+function tEls(list) { return list.map(function (e) { return tEl(e[0], e[1], e[2], e[3]); }).join(""); }
+var TRACE_CATS = [
+  { key: "all", label: "Tout" },
+  { key: "empreinte", label: "Empreintes", kind: "Empreinte" },
+  { key: "pelote", label: "Pelotes", kind: "Pelote de réjection" },
+  { key: "repas", label: "Restes de repas", kind: "Reste de repas" },
+  { key: "abri", label: "Abris et autres indices", kind: "Abri ou autre indice" }
+];
+var TRACES = [
+  { id: "e-lynx", wrong: ["renard", "loup", "chat-forestier"], animal: "lynx", cat: "empreinte", size: "environ 7 cm de large", clue: "Une empreinte ronde, quatre doigts, aucune griffe",
+    d: tEls([[27,38,9,11],[42,22,9,11],[58,22,9,11],[73,38,9,11],[50,68,21,16]]),
+    answer: "Comme tous les félins, il rentre ses griffes en marchant. Une trace du même genre mais de 4 à 5 cm, c'est un chat, forestier ou domestique : impossible de les distinguer.",
+    warn: "sur une seule empreinte, personne ne peut être sûr. Photographie-la avec un objet pour l'échelle et montre-la au garde-faune." },
+  { id: "e-renard", wrong: ["lynx", "fouine", "loup"], animal: "renard", cat: "empreinte", size: "environ 5 × 4 cm", clue: "Une empreinte ovale, quatre doigts avec griffes",
+    d: tEls([[36,50,6,10],[64,50,6,10],[43,29,6,10],[57,29,6,10],[43,14,1.6,3.6],[57,14,1.6,3.6],[33,36,1.6,3.6],[67,36,1.6,3.6],[50,75,11,9]]),
+    answer: "L'astuce : on peut tracer une croix entre les pelotes sans les toucher. Chez le chien, la croix ne passe pas.",
+    warn: "la même forme en 10 cm, c'est un grand chien… ou un loup. Aucune empreinte seule ne permet de trancher : c'est le garde-faune qui confirme." },
+  { id: "e-sanglier", wrong: ["cerf", "bouquetin", "marmotte"], animal: "sanglier", cat: "empreinte", size: "", clue: "Deux sabots et deux petits points derrière",
+    d: "M38 14Q28 44 32 70Q38 78 46 72L48 18Q44 8 38 14ZM62 14Q72 44 68 70Q62 78 54 72L52 18Q56 8 62 14Z" + tEls([[24,88,6,8],[76,88,6,8]]),
+    answer: "Les deux points sont les gardes (les ergots) : chez le sanglier, elles marquent presque toujours, bien écartées en arrière des sabots." },
+  { id: "e-cerf", wrong: ["sanglier", "loup", "castor"], animal: "cerf", cat: "empreinte", size: "8 à 9 cm de long", clue: "Deux longs sabots, sans points derrière",
+    d: "M40 8Q26 45 30 84Q38 94 47 86L48 16Q46 6 40 8ZM60 8Q74 45 70 84Q62 94 53 86L52 16Q54 6 60 8Z",
+    answer: "Son empreinte est plus large et plus arrondie que celle du chevreuil, qui est aussi bien plus petite." },
+  { id: "e-herisson", wrong: ["fouine", "loutre", "raton"], animal: "herisson", cat: "empreinte", size: "environ 2,5 cm", clue: "Une toute petite empreinte à cinq doigts",
+    d: tEls([[50,62,14,12],[26,48,4,6],[36,34,4,6],[50,28,4,6],[64,34,4,6],[74,48,4,6],[50,18,1.3,3],[36,24,1.3,3],[64,24,1.3,3],[25,38,1.3,3],[75,38,1.3,3]]),
+    answer: "Cherche-la dans la boue d'un jardin ou au bord d'une flaque. La nuit, c'est plutôt à l'oreille qu'on le repère : il renifle et grogne bruyamment dans les feuilles." },
+  { id: "e-loutre", wrong: ["castor", "raton", "fouine"], animal: "loutre", cat: "empreinte", size: "6 à 7 cm", clue: "Une empreinte arrondie, cinq doigts en éventail, au bord de l'eau",
+    d: tEls([[50,64,20,16],[22,48,6,7],[33,30,6,7],[50,22,6,7],[67,30,6,7],[78,48,6,7]]),
+    answer: "Ses pattes sont palmées, mais la palmure ne se voit que dans la vase très fine." },
+  { id: "c-grand-duc", wrong: ["effraie", "buse", "renard"], animal: "grand-duc", cat: "pelote", size: "jusqu'à 10 cm", clue: "Une grosse boulette grise de poils et d'os",
+    img: "/_blob/bfb9838651fa6632ff880c5024705fcb", alt: "Grosse boulette allongée, grise, faite de poils et d'os, posée sur un rocher", author: "Martin Lindner", lic: "CC BY-SA 3.0", page: "https://commons.wikimedia.org/wiki/File:Eagle_Owl_Pellet.jpg",
+    answer: "Ce n'est pas une crotte mais une pelote de réjection : le hibou recrache par le bec ce qu'il ne digère pas. On y trouve des os, et parfois des piquants de hérisson." },
+  { id: "c-effraie", wrong: ["fouine", "herisson", "castor"], animal: "effraie", cat: "pelote", size: "", clue: "Des poils et de minuscules mâchoires",
+    img: "/_blob/e66ad1667dda9440e9ed5651719ff60d", alt: "Une pelote ouverte : un tas de poils et huit petites mâchoires alignées au-dessus d'une règle", author: "Tórizs István", lic: "CC BY 3.0", page: "https://commons.wikimedia.org/wiki/File:Kopettartalom.jpg",
+    answer: "Voici l'intérieur d'une pelote de rapace nocturne, comme celles de l'effraie. Les mâchoires sont celles des petits rongeurs avalés tout entiers. Les pelotes de l'effraie sont noires et lisses, comme vernies : cherche-les sous les poutres des granges." },
+  { id: "r-castor", wrong: ["cerf", "sanglier", "ecureuil"], animal: "castor", cat: "repas", size: "", clue: "Un tronc taillé en pointe de crayon",
+    img: "/_blob/f96fadd59db05b6def7852b91d643d4f", alt: "Tronc rongé en pointe et couché au bord de l'eau, entouré de copeaux", author: "Gzzz", lic: "CC BY-SA 4.0", page: "https://commons.wikimedia.org/wiki/File:Tree_gnawed_at_by_european_beaver_01.jpg",
+    answer: "Il ronge le tronc tout autour jusqu'à ce que l'arbre tombe, et laisse de gros copeaux au pied. Cette photo a été prise tout près d'ici, à Lausanne, à l'embouchure de la Chamberonne." },
+  { id: "r-ecureuil-cones", wrong: ["castor", "marmotte", "sanglier"], animal: "ecureuil", cat: "repas", size: "", clue: "Des cônes rongés jusqu'au trognon",
+    img: "/_blob/c593e1752e488ff3ffe237cb0d29339f", alt: "Sol de forêt couvert d'écailles de cônes et de trognons de cônes d'épicéa", author: "W.carter", lic: "CC BY 4.0", page: "https://commons.wikimedia.org/wiki/File:Leftovers_from_a_squrrel_dinner_at_Myrstigen_trail.jpg",
+    answer: "Il arrache les écailles une à une pour manger les graines. Il reste un trognon effiloché et un tapis d'écailles au pied de l'arbre." },
+  { id: "r-ecureuil-noisette", wrong: ["herisson", "marmotte", "merle"], animal: "ecureuil", cat: "repas", size: "", clue: "Une noisette ouverte, la coque fendue",
+    img: "/_blob/a74fc3ca51023bb4bf38e6235b22403e", alt: "Coque de noisette cassée, vide", author: "Peter Trimming", lic: "CC BY 2.0", page: "https://commons.wikimedia.org/wiki/File:Opened_Hazelnut_(31673906714).jpg",
+    answer: "C'est le plus probable : l'écureuil fend la noisette en deux moitiés. Un petit trou rond aux bords grignotés, c'est plutôt l'œuvre d'un mulot ou d'un campagnol." },
+  { id: "r-sanglier", wrong: ["cerf", "castor", "marmotte"], animal: "sanglier", cat: "repas", size: "", clue: "Un sol retourné comme par une charrue",
+    img: "/_blob/90fad8bcc45333beb805839fb74504f3", alt: "Sous-bois dont le tapis de feuilles et la terre ont été retournés sur une grande surface", author: "Abraham", lic: "CC0", page: "https://commons.wikimedia.org/wiki/File:20250224_ripped_ground_wild_boar_Katowice_Panewniki.jpg",
+    answer: "Avec son groin, il laboure la terre pour trouver vers, larves, racines et glands. On appelle ça un boutis." },
+  { id: "a-castor", wrong: ["loutre", "cigogne", "raton"], animal: "castor", cat: "abri", size: "", clue: "Un gros tas de branches au bord de l'eau",
+    img: "/_blob/600c373e52cdc89e2c206f6a3b721775", alt: "Amas de branches entremêlées sur la berge, entre les roseaux", author: "Krzysztof Ziarnek, Kenraiz", lic: "CC BY-SA 4.0", page: "https://commons.wikimedia.org/wiki/File:Castor_fiber_lodge_kz01.jpg",
+    answer: "C'est sa hutte, et l'entrée est sous l'eau. Ne monte jamais dessus et ne touche pas aux barrages : ils sont protégés, comme l'animal." },
+  { id: "a-marmotte", wrong: ["herisson", "ecureuil", "loutre"], animal: "marmotte", cat: "abri", size: "entrée de 15 à 20 cm", clue: "Un trou avec un tas de terre devant",
+    img: "/_blob/25144587837389a22db738896021b04a", alt: "Entrée de terrier dans une pelouse, précédée d'un grand déblai de terre et de cailloux", author: "Rémih", lic: "CC BY-SA 3.0", page: "https://commons.wikimedia.org/wiki/File:Terrier_marmotte_%C3%89crins.JPG",
+    answer: "En creusant, elle rejette la terre devant l'entrée. En montagne, tends l'oreille : son sifflement d'alarme n'est jamais loin." },
+  { id: "a-sanglier", wrong: ["castor", "loutre", "crapaud"], animal: "sanglier", cat: "abri", size: "", clue: "Une flaque de boue toute piétinée",
+    img: "/_blob/8df7e650680290145b24cb72b95e1f25", alt: "Creux de boue épaisse et piétinée au milieu des feuilles mortes", author: "Olag", lic: "CC BY-SA 4.0", page: "https://commons.wikimedia.org/wiki/File:Wild_boar_wallow.jpg",
+    answer: "C'est une souille : il s'y roule pour se rafraîchir et se débarrasser de ses parasites. Regarde les troncs autour, il s'y frotte ensuite et les couvre de boue." },
+  { id: "a-cerf", wrong: ["bouquetin", "sanglier", "loup"], animal: "cerf", cat: "abri", size: "", clue: "Un bois tombé par terre",
+    img: "/_blob/f95356f3d2c0de06b594b18f564e4889", alt: "Planche de musée montrant des bois de cerf de plus en plus grands et ramifiés", author: "Kritzolina", lic: "CC BY-SA 4.0", page: "https://commons.wikimedia.org/wiki/File:Shed_antlers_of_a_red_deer.jpg",
+    answer: "Le mâle perd ses bois chaque année à la fin de l'hiver, puis en refait de nouveaux. Sur cette planche de musée, on les voit grandir et se ramifier d'année en année. Le bouquetin, lui, garde ses cornes toute sa vie." }
+];
+
+TRACES.forEach(function (t) {
+  var ids = [t.animal].concat(t.wrong);
+  for (var i = ids.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var x = ids[i]; ids[i] = ids[j]; ids[j] = x; }
+  t.options = ids;
+});
+
 class Component extends DCLogic {
   constructor(props) {
     super(props);
@@ -3484,13 +3626,13 @@ class Component extends DCLogic {
     var saved = {};
     try { saved = JSON.parse(window.localStorage.getItem("garenne-carnet") || "{}") || {}; } catch (e) { saved = {}; }
     this.state = { view: r.view, seen: saved.seen || [], qGoodAll: saved.goodAll || 0, qNewBadge: "", mode: "public", sector: "all", spot: 24, answers: {}, funIdx: Math.floor(Math.random() * FUN_LIST.length),
-      statSort: "name", qMode: "petits", qq: makeQuestion("petits"), qGood: 0, qTotal: 0, qStreak: 0, qBest: saved.best || 0 };
+      traceCat: "all", traceAns: {}, statSort: "name", qMode: "petits", qq: makeQuestion("petits"), qGood: 0, qTotal: 0, qStreak: 0, qBest: saved.best || 0 };
   }
   // Adresses : #lynx (fiche), #pensionnaires, #chiffres, #quiz, #plan ; ?mode=nat pour le mode naturaliste.
   readRoute() {
     var h = "", nat = false;
     try { h = decodeURIComponent((window.location.hash || "").slice(1)); nat = /[?&]mode=nat/.test(window.location.search); } catch (e) {}
-    var map = { "pensionnaires": "indiv", "chiffres": "stats", "quiz": "quiz", "carnet": "carnet", "plan": "home", "animaux": "home", "": "home" };
+    var map = { "pensionnaires": "indiv", "chiffres": "stats", "quiz": "quiz", "carnet": "carnet", "traces": "traces", "plan": "home", "animaux": "home", "": "home" };
     var view = map[h] !== undefined ? map[h] : (FICHES[h] ? h : "home");
     return { view: view, anchor: (h === "plan" || h === "animaux") ? h : null, nat: nat };
   }
@@ -3894,16 +4036,44 @@ class Component extends DCLogic {
       { key: "plan", label: "Plan", icon: ICONS.plan, go: function () { self.go("home", "plan"); } },
       { key: "quiz", label: "Quiz", icon: ICONS.quiz, go: function () { self.go("quiz"); } },
       { key: "carnet", label: "Carnet " + st.seen.length + "/" + ANIMALS.length, icon: ICONS.carnet, go: function () { self.go("carnet"); } },
-      { key: "more", label: "Plus", icon: ICONS.plus, go: function () { self.go(st.view === "indiv" ? "stats" : "indiv"); } }
+      { key: "more", label: "Plus", icon: ICONS.plus, go: function () { self.go(st.view === "indiv" ? "stats" : st.view === "stats" ? "traces" : "indiv"); } }
     ];
-    var activeTab = st.view === "quiz" ? "quiz" : st.view === "carnet" ? "carnet" : (st.view === "indiv" || st.view === "stats") ? "more" : "home";
+    var activeTab = st.view === "quiz" ? "quiz" : st.view === "carnet" ? "carnet" : (st.view === "indiv" || st.view === "stats" || st.view === "traces") ? "more" : "home";
     var tabs = tabDefs.map(function (t) {
       var on = t.key === activeTab;
-      return { label: t.key === "more" ? (st.view === "indiv" ? "Chiffres" : "Pensionnaires") : t.label, icon: t.icon, go: t.go, current: on ? "page" : "false",
+      return { label: t.key === "more" ? (st.view === "indiv" ? "Chiffres" : st.view === "stats" ? "Traces" : "Pensionnaires") : t.label, icon: t.icon, go: t.go, current: on ? "page" : "false",
         style: "flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 6px 2px; min-height: 52px; border: 0; border-radius: 14px; " + (on ? "background: #3F7D58; color: #FFFFFF;" : "background: transparent; color: #D5E0DA;") };
     });
 
+    // ----- clé des traces -----
+    var chip = function (on) { return "border-radius: 999px; padding: 10px 16px; min-height: 44px; font-size: 15px; font-weight: 700; border: 2px solid #111C1C; " + (on ? "background: #111C1C; color: #FFFFFF;" : "background: #FFFFFF; color: #111C1C;"); };
+    var traceCats = TRACE_CATS.map(function (c) {
+      var on = st.traceCat === c.key;
+      return { label: c.label, pressed: on ? "true" : "false", style: chip(on), pick: function () { self.setState({ traceCat: c.key }); } };
+    });
+    var traceCards = TRACES.filter(function (t) { return st.traceCat === "all" || t.cat === st.traceCat; }).map(function (t) {
+      var a = ANIMALS.filter(function (x) { return x.id === t.animal; })[0];
+      var picked = st.traceAns[t.id], open = !!picked, good = picked === t.animal;
+      var kind = TRACE_CATS.filter(function (c) { return c.key === t.cat; })[0].kind;
+      var setAns = function (v) { var o = Object.assign({}, self.state.traceAns); if (v) o[t.id] = v; else delete o[t.id]; self.setState({ traceAns: o }); };
+      var options = t.options.map(function (id) {
+        var name = ANIMALS.filter(function (x) { return x.id === id; })[0].name, right = id === t.animal, mine = picked === id;
+        var look = !open ? "background: #FFFFFF; color: #111C1C; border: 2px solid #111C1C;" : right ? "background: #3F7D58; color: #FFFFFF; border: 2px solid #3F7D58;" : mine ? "background: #F7D9D3; color: #7A1F12; border: 2px solid #B4321F;" : "background: #F3F1EA; color: #6B7280; border: 2px solid #D8D4C8;";
+        return { label: (open && right ? "✓ " : open && mine ? "✗ " : "") + name, pressed: mine ? "true" : "false", pick: function () { if (!self.state.traceAns[t.id]) setAns(id); },
+          style: "border-radius: 14px; padding: 8px 10px; min-height: 48px; font-size: 14px; font-weight: 700; line-height: 1.2; " + look };
+      });
+      return { hasImg: !!t.img, hasSvg: !t.img, img: t.img || "", d: t.d || "", alt: t.alt || ("Schéma : " + t.clue.toLowerCase()), page: t.page || "", author: t.author || "", lic: t.lic || "",
+        kind: kind, size: t.size ? " · " + t.size : "", clue: t.clue, open: open, options: options, answer: t.answer, hasWarn: !!t.warn, warn: t.warn || "",
+        verdict: good ? "Bravo, c'est bien " + the(t.animal) + " !" : "Raté : c'était " + the(t.animal) + ".",
+        boxStyle: "border-radius: 16px; padding: 12px 14px; background: " + (good ? "#EAF4EE" : "#FBF1E0") + ";",
+        retry: function () { setAns(null); },
+        goFiche: function () { self.go(t.animal); } };
+    });
+
     return {
+      traceCats: traceCats, traceCards: traceCards,
+      traceScore: (function () { var n = TRACES.filter(function (t) { return st.traceAns[t.id] === t.animal; }).length, d = Object.keys(st.traceAns).length; return d ? n + " bonne" + (n > 1 ? "s" : "") + " réponse" + (n > 1 ? "s" : "") + " sur " + d + " · " + TRACES.length + " indices à découvrir" : TRACES.length + " indices à découvrir : à toi de jouer !"; })(), isTraces: st.view === "traces", navTraces: st.view === "traces" ? "page" : "false", navTracesStyle: navBtn(st.view === "traces"),
+      goTraces: function () { self.go("traces"); },
       tabs: tabs, hasToast: !!st.toast, toast: st.toast || "", confetti: CONFETTI,
       seenCount: seenCount, seenPct: seenPct, seenBar: "height: 100%; background: #E8A33D; border-radius: 999px; width: " + seenPct + "%;",
       badges: badges, badgeCount: badgeDefs.filter(function (b) { return b.ok; }).length, badgeTotal: badgeDefs.length, stamps: stamps,
