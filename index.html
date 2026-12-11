@@ -252,12 +252,6 @@ details summary{cursor:pointer}
           <p style="margin: 0 0 8px; font-size: 14px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: #D7EBDD;">Parc animalier · Le Vaud</p>
           <h1 style="margin: 0; font-family: 'Lilita One', system-ui, sans-serif; font-weight: 400; font-size: 56px; line-height: 1.05; letter-spacing: 0.8px;">Qui vit à La Garenne&nbsp;?</h1>
           <p style="margin: 16px 0 0; font-size: 18px; max-width: 560px; color: #F1F6F3;">Les ambassadeurs de la faune sauvage de Suisse, presque tous passés par notre centre de soins. Trouve-les sur le plan, coche ceux que tu vois et teste-toi au quiz !</p>
-          <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px;">
-            <button onClick="{{goMap}}" style="background: #FFFFFF; color: #111C1C; border: 2px solid #111C1C; border-radius: 999px; padding: 10px 18px; min-height: 44px; font-size: 15px; font-weight: 700;">Le plan</button>
-            <button onClick="{{goAnimals}}" style="background: #FFFFFF; color: #111C1C; border: 2px solid #111C1C; border-radius: 999px; padding: 10px 18px; min-height: 44px; font-size: 15px; font-weight: 700;">Les animaux</button>
-            <button onClick="{{goQuiz}}" style="background: #E8A33D; color: #111C1C; border: 2px solid #E8A33D; border-radius: 999px; padding: 10px 18px; min-height: 44px; font-size: 15px; font-weight: 700;">Jouer au quiz</button>
-            <button onClick="{{goTraces}}" style="background: #FFFFFF; color: #111C1C; border: 2px solid #111C1C; border-radius: 999px; padding: 10px 18px; min-height: 44px; font-size: 15px; font-weight: 700;">Clé des traces</button>
-          </div>
         </div>
         <div style="display: flex; gap: 12px; flex-wrap: wrap;">
           <div style="background: #FFFFFF; color: #111C1C; border-radius: 20px; padding: 16px 22px; min-width: 120px;">
@@ -695,10 +689,6 @@ details summary{cursor:pointer}
               <sc-if value="{{isNat}}" hint-placeholder-val="{{false}}">
                 <button onClick="{{f.revise}}" style="background: #E8A33D; color: #111C1C; border: 2px solid #E8A33D; border-radius: 999px; padding: 10px 18px; min-height: 44px; font-size: 15px; font-weight: 700;">Réviser cette espèce</button>
               </sc-if>
-              <div role="group" aria-label="Niveau de lecture" style="display: flex; background: #1F2E2E; border-radius: 999px; padding: 4px; gap: 4px;">
-                <button onClick="{{setPublic}}" aria-pressed="{{isPublic}}" title="Textes courts, pour toute la famille" style="{{modePublicStyle}}">Version visiteur</button>
-                <button onClick="{{setNat}}" aria-pressed="{{isNat}}" title="Écologie, reproduction, statut, systématique" style="{{modeNatStyle}}">Version naturaliste</button>
-              </div>
             </div>
           </div>
           <div style="flex: 1 1 360px; min-width: 0; aspect-ratio: 398 / 286; border-radius: 28px; background: #2A3B3B; overflow: hidden;">
@@ -709,15 +699,22 @@ details summary{cursor:pointer}
     </section>
 
     <main style="max-width: 1200px; margin: 0 auto; padding: 24px 20px 72px; display: flex; flex-direction: column; gap: 32px;">
+      <sc-if value="{{isPublic}}" hint-placeholder-val="{{true}}">
       <nav aria-label="Dans cette fiche" style="display: flex; flex-wrap: wrap; gap: 8px;">
         <sc-if value="{{f.hasFun}}" hint-placeholder-val="{{true}}">
           <button onClick="{{f.jumpFun}}" style="background: #E8A33D; color: #111C1C; border: 2px solid #111C1C; border-radius: 999px; padding: 8px 16px; min-height: 44px; font-size: 14px; font-weight: 700;">Fun facts</button>
         </sc-if>
         <button onClick="{{f.jumpMore}}" style="background: #FFFFFF; color: #111C1C; border: 2px solid #111C1C; border-radius: 999px; padding: 8px 16px; min-height: 44px; font-size: 14px; font-weight: 700;">{{f.moreLabel}}</button>
-        <sc-if value="{{isPublic}}" hint-placeholder-val="{{true}}">
-          <button onClick="{{f.jumpQuiz}}" style="background: #3F7D58; color: #FFFFFF; border: 2px solid #3F7D58; border-radius: 999px; padding: 8px 16px; min-height: 44px; font-size: 14px; font-weight: 700;">Mini-quiz</button>
-        </sc-if>
+        <button onClick="{{f.jumpQuiz}}" style="background: #3F7D58; color: #FFFFFF; border: 2px solid #3F7D58; border-radius: 999px; padding: 8px 16px; min-height: 44px; font-size: 14px; font-weight: 700;">Mini-quiz</button>
       </nav>
+      </sc-if>
+      <sc-if value="{{isNat}}" hint-placeholder-val="{{false}}">
+      <div role="tablist" aria-label="Contenu de la fiche" style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; background: #E3DFD3; border-radius: 20px; padding: 6px;">
+        <sc-for list="{{f.tabs}}" as="t" hint-placeholder-count="2">
+          <button role="tab" onClick="{{t.pick}}" aria-selected="{{t.selected}}" style="{{t.style}}">{{t.label}}</button>
+        </sc-for>
+      </div>
+      </sc-if>
 
       <sc-if value="{{f.hasObserve}}" hint-placeholder-val="{{true}}">
       <section style="background: #3F7D58; color: #FFFFFF; border-radius: 24px; padding: 16px 20px; display: flex; gap: 14px; align-items: flex-start;">
@@ -729,6 +726,7 @@ details summary{cursor:pointer}
       </section>
       </sc-if>
 
+      <sc-if value="{{f.showSpecies}}" hint-placeholder-val="{{true}}">
       <!-- Carte d'identité -->
       <section>
         <h2 style="margin: 0 0 16px; font-family: 'Lilita One', system-ui, sans-serif; font-weight: 400; font-size: 30px; letter-spacing: 0.6px; color: #202020;">Carte d'identité</h2>
@@ -753,6 +751,7 @@ details summary{cursor:pointer}
           <div><dt style="display: inline; font-weight: 700;">Liste rouge :</dt> <dd style="display: inline; margin: 0;">la liste officielle des espèces menacées en Suisse (OFEV). Plus la catégorie est grave, plus l'espèce risque de disparaître.</dd></div>
         </dl>
       </details>
+      </sc-if>
 
       <sc-if value="{{f.hasIndiv}}" hint-placeholder-val="{{false}}">
       <section style="background: #FFFFFF; border: 2px solid #111C1C; border-radius: 28px; padding: 22px 24px; box-shadow: 4px 4px 0 #3F7D58;">
@@ -826,7 +825,51 @@ details summary{cursor:pointer}
       </sc-if>
 
       <!-- NATURALISTE -->
-      <sc-if value="{{isNat}}" hint-placeholder-val="{{false}}">
+      <sc-if value="{{f.natParc}}" hint-placeholder-val="{{false}}">
+        <sc-if value="{{f.hasObserveNat}}" hint-placeholder-val="{{true}}">
+        <section style="background: #3F7D58; color: #FFFFFF; border-radius: 24px; padding: 16px 20px;">
+          <div style="font-family: 'Lilita One', system-ui, sans-serif; font-weight: 400; font-size: 22px; letter-spacing: 0.4px;">À faire observer devant l'enclos</div>
+          <p style="margin: 4px 0 0; font-size: 17px; color: #F1F6F3;">{{f.observeNat}}</p>
+        </section>
+        </sc-if>
+        <section>
+          <h2 style="margin: 0 0 4px; font-family: 'Lilita One', system-ui, sans-serif; font-weight: 400; font-size: 30px; letter-spacing: 0.6px; color: #202020;">Les pensionnaires et leur histoire</h2>
+          <p style="margin: 0 0 14px; font-size: 15px; color: #5B6472;">{{f.meet}}</p>
+          <sc-if value="{{f.noIndivNat}}" hint-placeholder-val="{{false}}">
+            <p style="margin: 0; background: #FFFFFF; border: 1px dashed #D9D3C3; border-radius: 18px; padding: 14px 16px; font-size: 15px; color: #364153;">Aucune histoire individuelle n'est encore enregistrée pour cette espèce.</p>
+          </sc-if>
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px;">
+            <sc-for list="{{f.indivNat}}" as="i" hint-placeholder-count="2">
+              <article style="background: #FFFFFF; border: 2px solid #111C1C; border-radius: 24px; padding: 18px 20px; box-shadow: 4px 4px 0 #3F7D58;">
+                <h3 style="margin: 0; font-family: 'Lilita One', system-ui, sans-serif; font-weight: 400; font-size: 26px; letter-spacing: 0.4px; color: #111C1C;">{{i.name}}</h3>
+                <sc-if value="{{i.hasMeta}}" hint-placeholder-val="{{true}}">
+                  <p style="margin: 2px 0 0; font-size: 14px; font-weight: 600; color: #2F6446;">{{i.meta}}</p>
+                </sc-if>
+                <p style="margin: 12px 0 0; font-size: 12px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: #5B6472;">Le reconnaître</p>
+                <p style="margin: 2px 0 0; font-size: 15px; color: #111C1C;">{{i.trait}}</p>
+                <sc-if value="{{i.hasStory}}" hint-placeholder-val="{{true}}">
+                  <p style="margin: 12px 0 0; font-size: 12px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: #5B6472;">Son histoire</p>
+                  <p style="margin: 2px 0 0; font-size: 15px; color: #111C1C;">{{i.story}}</p>
+                </sc-if>
+              </article>
+            </sc-for>
+          </div>
+        </section>
+        <sc-for list="{{f.natPark}}" as="n" hint-placeholder-count="1">
+          <section style="background: #FFFFFF; border-radius: 20px; padding: 18px 20px; border: 1px solid #E3DFD3;">
+            <h2 style="margin: 0 0 6px; font-size: 18px; font-weight: 700; color: #111C1C;">{{n.t}}</h2>
+            <p style="margin: 0; font-size: 16px; color: #364153;">{{n.d}}</p>
+          </section>
+        </sc-for>
+        <sc-if value="{{f.hasProgram}}" hint-placeholder-val="{{false}}">
+          <section style="background: #111C1C; color: #FFFFFF; border-radius: 24px; padding: 18px 20px;">
+            <h2 style="margin: 0 0 6px; font-family: 'Lilita One', system-ui, sans-serif; font-weight: 400; font-size: 22px; letter-spacing: 0.4px;">Programme à savoir expliquer</h2>
+            <p style="margin: 0; font-size: 16px; color: #DCE6E1;">{{f.program}}</p>
+          </section>
+        </sc-if>
+      </sc-if>
+
+      <sc-if value="{{f.natSp}}" hint-placeholder-val="{{false}}">
         <section style="background: #FFFFFF; border: 2px solid #111C1C; border-radius: 24px; padding: 20px 22px;">
           <h2 style="margin: 0 0 4px; font-family: 'Lilita One', system-ui, sans-serif; font-weight: 400; font-size: 24px; letter-spacing: 0.5px; color: #202020;">À savoir raconter au public</h2>
           <p style="margin: 0 0 12px; font-size: 14px; color: #5B6472;">Les points de la version visiteur : ce sont eux que le public retient.</p>
@@ -3986,7 +4029,7 @@ class Component extends DCLogic {
     space = this.spaceOf(r.view, r.nat ? "nat" : space);
     var d0 = revDeck("all", "");
     this.state = { space: space, revTheme: "all", revSp: "", revDeck: d0.deck, revPool: d0.pool, revPos: 0, revFlip: false, revKnown: 0, revCount: d0.deck.length, view: r.view, seen: saved.seen || [], qGoodAll: saved.goodAll || 0, qNewBadge: "", sector: "all", spot: 24, answers: {}, funIdx: Math.floor(Math.random() * FUN_LIST.length),
-      traceCat: "all", traceAns: {}, statSort: "name", carnetZone: "all", badgesOpen: false, qPhase: "setup", qList: [], qI: 0, qLabel: "", qKind: "global", qArg: "", qq: null, qGood: 0, qTotal: 0, qStreak: 0, qBest: saved.best || 0 };
+      traceCat: "all", traceAns: {}, statSort: "name", natTab: "sp", carnetZone: "all", badgesOpen: false, qPhase: "setup", qList: [], qI: 0, qLabel: "", qKind: "global", qArg: "", qq: null, qGood: 0, qTotal: 0, qStreak: 0, qBest: saved.best || 0 };
   }
   // Adresses : #lynx (fiche), #pensionnaires, #chiffres, #quiz, #plan ; ?mode=nat pour le mode naturaliste.
   readRoute() {
@@ -4034,12 +4077,12 @@ class Component extends DCLogic {
     try {
       window.addEventListener("hashchange", function () {
         var nr = self.readRoute();
-        if (nr.view !== self.state.view) { self.setState({ view: nr.view }); self.setSpace(self.spaceOf(nr.view, self.state.space)); window.scrollTo(0, 0); }
+        if (nr.view !== self.state.view) { self.setState({ view: nr.view, natTab: "sp" }); self.setSpace(self.spaceOf(nr.view, self.state.space)); window.scrollTo(0, 0); }
       });
     } catch (e) {}
   }
   go(view, anchor) {
-    this.setState({ view: view });
+    this.setState({ view: view, natTab: "sp" });
     this.setSpace(this.spaceOf(view, this.state.space));
     try {
       var slug = { "start": "", "nat": "naturaliste", "home": anchor || "visite", "indiv": "pensionnaires", "stats": "chiffres", "quiz": "quiz", "carnet": "carnet" }[view];
@@ -4138,13 +4181,25 @@ class Component extends DCLogic {
       if (/^Enfant/.test(z.label)) z = { label: "Un enfant de 8 ans", cm: 128, color: z.color };
       return { label: z.label, cm: z.cm + " cm", style: "width: 100%; max-width: 72px; border-radius: 12px 12px 0 0; background: " + z.color + "; height: " + Math.round(Math.min(z.cm, 140) / 140 * 160) + "px;" };
     });
+    var natF = st.space === "nat", natParc = natF && st.natTab === "parc", natSp = natF && !natParc;
+    var parkItem = function (n) { return /Garenne|au parc|du parc/i.test(n.t); };
+    var indivCards = INDIVIDUS.filter(function (i) { return i.species === fid; });
+    var tabStyle = function (on) { return "border: 0; border-radius: 16px; padding: 12px 10px; min-height: 48px; font-size: 16px; font-weight: 700; " + (on ? "background: #111C1C; color: #FFFFFF;" : "background: transparent; color: #111C1C;"); };
+    var program = PROGRAMS.filter(function (g) { return g.sp === fid; })[0];
     var f = {
+      natSp: natSp, natParc: natParc, showSpecies: !natParc,
+      tabs: [
+        { label: "À savoir sur l'espèce", selected: natSp ? "true" : "false", style: tabStyle(natSp), pick: function () { self.setState({ natTab: "sp" }); } },
+        { label: "Au parc" + (indivCards.length ? " · " + indivCards.length : ""), selected: natParc ? "true" : "false", style: tabStyle(natParc), pick: function () { self.setState({ natTab: "parc" }); } }
+      ],
+      natPark: (raw.nat || []).filter(parkItem), hasProgram: !!program, program: program ? program.d : "",
+      observeNat: OBSERVE[fid] || "", hasObserveNat: !!OBSERVE[fid], noIndivNat: indivCards.length === 0,
       name: raw.name, latin: raw.latin, tagline: raw.tagline,
       sector: raw.sector || sectorLabel(animal.sector),
       meet: raw.meet || ("À La Garenne : " + (animal.nick ? animal.nick + ", " : "") + (spotInfo ? "n° " + spotN + " sur le plan (" + spotInfo.label + ")" : sectorLabel(animal.sector).toLowerCase())),
       img: raw.img || animal.img, imgAlt: raw.imgAlt || (animal.name + " à La Garenne"), pos: POS[fid] || "50% 50%",
-      fun: FUN[fid] || [], hasFun: !!(FUN[fid] && FUN[fid].length),
-      indiv: INDIVIDUS.filter(function (i) { return i.species === fid; }).map(function (ind) {
+      fun: FUN[fid] || [], hasFun: !!(FUN[fid] && FUN[fid].length) && !natParc,
+      indiv: indivCards.map(function (ind) {
         var bits = [];
         if (ind.sex === "m" && !ind.group) bits.push("Mâle");
         if (ind.sex === "f" && !ind.group) bits.push("Femelle");
@@ -4153,7 +4208,7 @@ class Component extends DCLogic {
         var meta = bits.join(" · ");
         return { name: ind.name, meta: meta, hasMeta: meta.length > 0, trait: ind.trait, story: ind.story, hasStory: !!ind.story };
       }),
-      hasIndiv: INDIVIDUS.some(function (i) { return i.species === fid; }),
+      hasIndiv: indivCards.length > 0 && !natF,
       hasSpot: !!spotInfo, noSpot: !spotInfo,
       showOnMap: function () { self.setState({ spot: spotN }); self.go("home", "plan"); },
       id: raw.id.map(function (r) {
@@ -4166,7 +4221,7 @@ class Component extends DCLogic {
         return r;
       }),
       seen: st.seen.indexOf(fid) >= 0,
-      observe: OBSERVE[fid] || "", hasObserve: !!OBSERVE[fid],
+      observe: OBSERVE[fid] || "", hasObserve: !!OBSERVE[fid] && !natF,
       seenLabel: st.seen.indexOf(fid) >= 0 ? "✓ Vu ! (dans mon carnet)" : "J'ai vu cet animal !",
       seenStyle: st.seen.indexOf(fid) >= 0
         ? "background: #3F7D58; color: #FFFFFF; border: 2px solid #9FCCB0; border-radius: 999px; padding: 10px 18px; min-height: 44px; font-size: 15px; font-weight: 700;"
@@ -4187,7 +4242,7 @@ class Component extends DCLogic {
         if (cls === "Race domestique") L.push({ label: "ProSpecieRara (races rares)", url: "https://www.prospecierara.ch" });
         return L;
       })(),
-      facts: raw.facts, taxo: raw.taxo, nat: raw.nat, track: raw.track, sources: raw.sources,
+      facts: raw.facts, taxo: raw.taxo, nat: (raw.nat || []).filter(function (n) { return !natF || !parkItem(n); }), track: raw.track, sources: raw.sources,
       sizes: sizes, hasSizes: sizes.length > 0,
       cal: raw.cal.map(function (r) {
         return {
@@ -4200,6 +4255,7 @@ class Component extends DCLogic {
       })
     };
 
+    f.indivNat = f.indiv;
     var ans = st.answers[fid] || {};
     var score = 0;
     var quiz = raw.quiz.map(function (q, qi) {
@@ -4499,8 +4555,6 @@ class Component extends DCLogic {
       var on = !n.anchor && st.view === n.view;
       return { label: n.label, current: on ? "page" : "false", style: navBtn(on), go: function () { self.go(n.view, n.anchor); } };
     });
-    if (st.view !== "start") navItems.push({ label: isNatSpace ? "↔ Espace visiteur" : "↔ Espace naturaliste", current: "false",
-      style: navBtn(false) + " border: 1px solid #3A4A4A;", go: function () { self.go(isNatSpace ? "home" : "nat"); } });
     var natTiles = [
       { title: "Le parc à connaître", text: "Secteurs, programmes, origine des pensionnaires.", cta: "Ouvrir", go: function () { self.go("parc"); } },
       { title: "Réviser", text: CARDS.length + " cartes de révision, par séries de " + REV_SIZE + ".", cta: "S'entraîner", go: function () { self.startRev("all", ""); self.go("reviser"); } },
@@ -4586,9 +4640,6 @@ class Component extends DCLogic {
       spots: spots, legend: legend, unplaced: unplaced,
       isLynx: fid === "lynx", isBoar: fid === "sanglier", hasTrackArt: fid === "lynx" || fid === "sanglier",
       isPublic: st.space !== "nat", isNat: st.space === "nat",
-      modePublicStyle: pill(st.space !== "nat"), modeNatStyle: pill(st.space === "nat"),
-      setPublic: function () { self.setSpace("visit"); },
-      setNat: function () { self.setSpace("nat"); },
       goHome: function () { self.go("home"); },
       totalCount: ANIMALS.length,
       sectors: sectors, groups: groups, months: MONTHS,
