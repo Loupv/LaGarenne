@@ -22,9 +22,11 @@ button:focus-visible{outline:3px solid #E8A33D;outline-offset:2px}
 @media (prefers-reduced-motion: reduce){.lg-pop,.lg-confetti span{animation:none !important}}
 details summary{cursor:pointer}
 .lg-tabbar{display:none}
+.lg-more{display:none}
 .lg-space-img{aspect-ratio:16/9}
 @media (max-width: 760px){
   .lg-tabbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:50;background:#111C1C;border-top:1px solid #3A4A4A;padding:6px 6px calc(6px + env(safe-area-inset-bottom));gap:4px}
+  .lg-more{display:block !important}
   .lg-topnav{display:none !important}
   .lg-page{padding-bottom:84px}
   .lg-hide-mobile{display:none !important}
@@ -124,6 +126,89 @@ details summary{cursor:pointer}
   </sc-if>
 
   <!-- ===================== LE PARC À CONNAÎTRE ===================== -->
+  <!-- ===================== LA MISSION DU PARC ===================== -->
+  <sc-if value="{{isMission}}" hint-placeholder-val="{{false}}">
+    <section style="background: #3F7D58; color: #FFFFFF;">
+      <div style="max-width: 1200px; margin: 0 auto; padding: 40px 20px 36px;">
+        <p style="margin: 0; font-size: 13px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: #CFE5D7;">{{missionKicker}}</p>
+        <h1 style="margin: 6px 0 0; font-family: 'Lilita One', system-ui, sans-serif; font-weight: 400; font-size: 48px; line-height: 1.05; letter-spacing: 0.8px;">La mission du parc</h1>
+        <p style="margin: 12px 0 0; font-size: 18px; max-width: 700px; color: #EAF4EE;">Depuis 1965, La Garenne soigne les animaux sauvages en difficulté, aide des espèces rares à se reproduire et fait découvrir la faune de Suisse.</p>
+      </div>
+    </section>
+    <main style="max-width: 1200px; margin: 0 auto; padding: 28px 20px 64px; display: flex; flex-direction: column; gap: 32px;">
+      <section>
+        <h2 style="margin: 0 0 14px; font-family: 'Lilita One', system-ui, sans-serif; font-weight: 400; font-size: 30px; letter-spacing: 0.6px; color: #202020;">Quatre missions</h2>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px;">
+          <sc-for list="{{missions}}" as="m" hint-placeholder-count="4">
+            <div style="background: #FFFFFF; border: 2px solid #111C1C; border-radius: 24px; padding: 18px 20px; box-shadow: 4px 4px 0 #3F7D58;">
+              <div style="display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 999px; background: #E8A33D; color: #111C1C; font-family: 'Lilita One', system-ui, sans-serif; font-weight: 400; font-size: 20px;">{{m.n}}</div>
+              <h3 style="margin: 10px 0 6px; font-family: 'Lilita One', system-ui, sans-serif; font-weight: 400; font-size: 22px; letter-spacing: 0.4px; color: #111C1C;">{{m.t}}</h3>
+              <p style="margin: 0; font-size: 16px; line-height: 1.5; color: #364153;">{{m.d}}</p>
+            </div>
+          </sc-for>
+        </div>
+      </section>
+      <section>
+        <h2 style="margin: 0 0 6px; font-family: 'Lilita One', system-ui, sans-serif; font-weight: 400; font-size: 30px; letter-spacing: 0.6px; color: #202020;">Pourquoi ne sont-ils pas en liberté ?</h2>
+        <p style="margin: 0 0 14px; font-size: 16px; color: #364153;">Les animaux soignés repartent dès qu'ils le peuvent. Ceux que tu vois ici sont restés pour l'une de ces raisons.</p>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px;">
+          <sc-for list="{{missionWhy}}" as="w" hint-placeholder-count="3">
+            <div style="background: #FFFFFF; border: 1px solid #E3DFD3; border-radius: 20px; padding: 16px 18px; display: flex; flex-direction: column; gap: 6px;">
+              <h3 style="margin: 0; font-family: 'Lilita One', system-ui, sans-serif; font-weight: 400; font-size: 20px; letter-spacing: 0.3px; color: #111C1C;">{{w.t}}</h3>
+              <p style="margin: 0; font-size: 16px; line-height: 1.5; color: #364153;">{{w.d}}</p>
+              <button onClick="{{w.open}}" style="align-self: flex-start; margin-top: 4px; background: #F1EEE4; color: #111C1C; border: 0; border-radius: 999px; padding: 8px 14px; min-height: 40px; font-size: 14px; font-weight: 700;">{{w.cta}}</button>
+            </div>
+          </sc-for>
+        </div>
+      </section>
+      <section>
+        <h2 style="margin: 0 0 14px; font-family: 'Lilita One', system-ui, sans-serif; font-weight: 400; font-size: 30px; letter-spacing: 0.6px; color: #202020;">Le parcours d'un animal recueilli</h2>
+        <ol style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px;">
+          <sc-for list="{{missionSteps}}" as="e" hint-placeholder-count="5">
+            <li style="background: #FFFFFF; border: 1px solid #E3DFD3; border-radius: 20px; padding: 14px 16px;">
+              <div style="font-size: 13px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: #2F6446;">Étape {{e.n}}</div>
+              <div style="font-family: 'Lilita One', system-ui, sans-serif; font-weight: 400; font-size: 20px; color: #111C1C; margin-top: 2px;">{{e.t}}</div>
+              <p style="margin: 4px 0 0; font-size: 15px; line-height: 1.45; color: #364153;">{{e.d}}</p>
+            </li>
+          </sc-for>
+        </ol>
+      </section>
+      <section style="background: #111C1C; color: #FFFFFF; border-radius: 24px; padding: 20px 22px; display: flex; flex-wrap: wrap; gap: 14px; align-items: center; justify-content: space-between;">
+        <div style="flex: 1 1 320px; min-width: 0;">
+          <h2 style="margin: 0; font-family: 'Lilita One', system-ui, sans-serif; font-weight: 400; font-size: 24px; letter-spacing: 0.4px;">Tu as trouvé un animal blessé ?</h2>
+          <p style="margin: 4px 0 0; font-size: 16px; color: #DCE6E1;">Ne le nourris pas et ne le garde pas : lis d'abord les consignes du parc, espèce par espèce.</p>
+        </div>
+        <a href="{{missionFound}}" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; background: #E8A33D; color: #111C1C; border-radius: 999px; padding: 10px 20px; min-height: 44px; font-size: 15px; font-weight: 700; text-decoration: none;">Les consignes du parc ↗</a>
+      </section>
+      <sc-if value="{{missionNat}}" hint-placeholder-val="{{false}}">
+        <section>
+          <h2 style="margin: 0 0 14px; font-family: 'Lilita One', system-ui, sans-serif; font-weight: 400; font-size: 30px; letter-spacing: 0.6px; color: #202020;">À savoir expliquer</h2>
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px;">
+            <sc-for list="{{missionGuide}}" as="g" hint-placeholder-count="4">
+              <div style="background: #FFFFFF; border-radius: 20px; padding: 18px 20px; border: 1px solid #E3DFD3;">
+                <h3 style="margin: 0 0 6px; font-size: 18px; font-weight: 700; color: #111C1C;">{{g.t}}</h3>
+                <p style="margin: 0; font-size: 16px; line-height: 1.5; color: #364153;">{{g.d}}</p>
+              </div>
+            </sc-for>
+          </div>
+          <button onClick="{{missionGypaete}}" style="margin-top: 14px; background: #111C1C; color: #FFFFFF; border: 0; border-radius: 999px; padding: 10px 18px; min-height: 44px; font-size: 15px; font-weight: 700;">Fiche : gypaète barbu →</button>
+        </section>
+        <section>
+          <h2 style="margin: 0 0 14px; font-family: 'Lilita One', system-ui, sans-serif; font-weight: 400; font-size: 30px; letter-spacing: 0.6px; color: #202020;">Les dates à connaître</h2>
+          <div style="display: flex; flex-direction: column; gap: 8px;">
+            <sc-for list="{{missionDates}}" as="d" hint-placeholder-count="7">
+              <div style="display: flex; gap: 14px; align-items: baseline; background: #FFFFFF; border: 1px solid #E3DFD3; border-radius: 16px; padding: 12px 16px;">
+                <div style="flex: 0 0 64px; font-family: 'Lilita One', system-ui, sans-serif; font-weight: 400; font-size: 24px; color: #3F7D58;">{{d.y}}</div>
+                <p style="margin: 0; font-size: 16px; line-height: 1.45; color: #364153;">{{d.d}}</p>
+              </div>
+            </sc-for>
+          </div>
+        </section>
+      </sc-if>
+      <p style="margin: 0; font-size: 13px; color: #5B6472;">Source : site du parc, lagarenne.ch, pages consultées le 11 décembre 2026.</p>
+    </main>
+  </sc-if>
+
   <sc-if value="{{isParc}}" hint-placeholder-val="{{false}}">
     <section style="background: #111C1C; color: #FFFFFF;">
       <div style="max-width: 1200px; margin: 0 auto; padding: 40px 20px 36px;">
@@ -278,6 +363,16 @@ details summary{cursor:pointer}
           <button onClick="{{fun.open}}" style="background: #FFFFFF; color: #111C1C; border: 2px solid #111C1C; border-radius: 999px; padding: 10px 18px; min-height: 44px; font-size: 15px; font-weight: 700;">Voir la fiche</button>
         </div>
       </div>
+    </section>
+
+    <section style="max-width: 1200px; margin: 0 auto; padding: 20px 20px 0;">
+      <button onClick="{{goMission}}" style="width: 100%; text-align: left; background: #3F7D58; color: #FFFFFF; border: 0; border-radius: 24px; padding: 18px 22px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between;">
+        <span style="flex: 1 1 280px; min-width: 0;">
+          <span style="display: block; font-family: 'Lilita One', system-ui, sans-serif; font-weight: 400; font-size: 24px; letter-spacing: 0.4px;">Pourquoi ce parc existe</span>
+          <span style="display: block; margin-top: 4px; font-size: 16px; color: #EAF4EE;">Plus de 8 animaux sur 10 viennent du centre de soins. Découvre pourquoi ils vivent ici.</span>
+        </span>
+        <span style="background: #FFFFFF; color: #111C1C; border-radius: 999px; padding: 10px 18px; font-size: 15px; font-weight: 700;">La mission →</span>
+      </button>
     </section>
 
     <section id="plan" style="max-width: 1200px; margin: 0 auto; padding: 40px 20px 8px; scroll-margin-top: 16px;">
@@ -1062,6 +1157,13 @@ details summary{cursor:pointer}
   </sc-if>
 
   <sc-if value="{{hasTabs}}" hint-placeholder-val="{{true}}">
+  <sc-if value="{{moreOpen}}" hint-placeholder-val="{{false}}">
+    <div class="lg-more" style="position: fixed; left: 8px; right: 8px; bottom: calc(72px + env(safe-area-inset-bottom)); z-index: 51; background: #FFFFFF; border: 2px solid #111C1C; border-radius: 20px; padding: 8px; box-shadow: 4px 4px 0 #3F7D58;">
+      <sc-for list="{{moreItems}}" as="m" hint-placeholder-count="3">
+        <button onClick="{{m.go}}" style="display: block; width: 100%; text-align: left; background: transparent; color: #111C1C; border: 0; border-radius: 14px; padding: 12px 14px; min-height: 48px; font-size: 16px; font-weight: 700;">{{m.label}}</button>
+      </sc-for>
+    </div>
+  </sc-if>
   <nav class="lg-tabbar" aria-label="Navigation principale">
     <sc-for list="{{tabs}}" as="t" hint-placeholder-count="5">
       <button onClick="{{t.go}}" aria-current="{{t.current}}" style="{{t.style}}">
@@ -1877,7 +1979,7 @@ Object.assign(FICHES, {
     sources: "info fauna (CSCF), OFEV — Liste rouge des mammifères et Concept Bouquetin Suisse, CHASSESUISSE.",
     quiz: [
       { q: "Comment connaître l'âge d'un bouquetin mâle ?", o: ["En comptant ses dents de lait", "En comptant les anneaux de ses cornes", "En lui demandant poliment"], a: 1, e: "Chaque hiver, la croissance des cornes ralentit et laisse un anneau visible." },
-      { q: "D'où viennent les bouquetins réintroduits en Suisse ?", o: ["D'Autriche", "De Norvège", "Du Grand Paradis, en Italie"], a: 2, e: "Les animaux réintroduits dès 1906 descendaient de la population du Grand Paradis." },
+      { q: "D'où viennent les bouquetins réintroduits en Suisse ?", o: ["D'Autriche", "De Norvège", "Du Grand Paradis, en Italie"], a: 2, e: "Les cabris élevés dès 1906 à Saint-Gall, puis relâchés à partir de 1911, descendaient de la population du Grand Paradis." },
       { q: "Quand les bouquetins se battent-ils pour les femelles ?", o: ["En plein hiver", "Au printemps", "En été"], a: 0, e: "Le rut a lieu en décembre–janvier, dans la neige." }
     ]
   },
@@ -2277,7 +2379,7 @@ Object.assign(FICHES, {
       { t: "Écologie", d: "Oiseau des milieux ouverts (prairies, vergers, cultures, parcs) qui cherche sa nourriture au sol en sondant la terre avec son bec. Grégaire hors période de reproduction, il forme d'immenses dortoirs, notamment dans les roselières et les villes." },
       { t: "Reproduction", d: "Nicheur cavernicole : trous d'arbres, anciennes loges de pics, nichoirs, cavités de bâtiments. Ponte de 4 à 6 œufs bleu pâle, incubation d'environ 12 jours, envol des jeunes à 3 semaines ; une deuxième nichée est possible." },
       { t: "Statut et menaces en Suisse", d: "Nicheur répandu en plaine, non menacé en Suisse, mais en déclin marqué dans plusieurs pays d'Europe du Nord-Ouest en lien avec l'intensification agricole. Migrateur partiel : une partie des oiseaux hiverne en Suisse, d'autres gagnent la France et la péninsule Ibérique." },
-      { t: "Identification", d: "Plumage noir à reflets verts et violets ; en plumage frais (automne), nombreuses taches blanches qui s'usent au printemps. Queue courte, démarche sautillante et pressée au sol ; le juvénile est brun-gris uniforme." }
+      { t: "Identification", d: "Plumage noir à reflets verts et violets ; en plumage frais (automne), nombreuses taches blanches qui s'usent au printemps. Queue courte ; au sol il marche d'un pas pressé, sans sautiller comme le merle ; le juvénile est brun-gris uniforme." }
     ],
     cal: [
       { label: "Ponte", months: [4, 5, 6], color: "#3F7D58" },
@@ -3061,7 +3163,7 @@ var FUN = {
     "Les oies font d'excellents gardiens : elles cacardent très fort à l'arrivée d'un inconnu."
   ],
   "poule-appenzelloise": [
-    "Plutôt bonne voleuse pour une poule, elle aime se percher en hauteur."
+    "Elle vole plutôt bien pour une poule et aime se percher en hauteur."
   ],
   "poule-suisse": [
     "Une poule n'a pas besoin de coq pour pondre : le coq ne sert que si l'on veut des poussins."
@@ -3644,13 +3746,6 @@ var GEN_ESPECES = [
     return single("Espèces · poids", "Lequel est le plus lourd à l'âge adulte ?", spName(best), ids.filter(function (i) { return i !== best; }).map(spName),
       ids.map(function (i) { return spName(i) + " : " + fmtWeight(STATS[i].weight); }).join(" · "), null);
   },
-  function olderWild() {
-    var ids = pickDistinct(wildIds(), function (id) { return mid(STATS[id].lifeWild); }, 4, 1.25, 4);
-    if (!ids) return null;
-    var best = ids.slice().sort(function (x, y) { return mid(STATS[y].lifeWild) - mid(STATS[x].lifeWild); })[0];
-    return single("Espèces · longévité", "Lequel vit en général le plus longtemps dans la nature ?", spName(best), ids.filter(function (i) { return i !== best; }).map(spName),
-      ids.map(function (i) { return spName(i) + " : " + fmtYears(STATS[i].lifeWild); }).join(" · "), null);
-  },
   function weightOf() {
     var id = FOCUS || pick(statIds()), r = STATS[id].weight;
     var factors = shuffle([0.45, 0.6, 1.6, 2]);
@@ -3671,17 +3766,6 @@ var GEN_ESPECES = [
     var where = isDomestic(id) ? "en élevage" : "en captivité";
     return single("Espèces · longévité", "Combien de temps peut vivre " + the(id) + " " + where + " ?", f(n), vals.map(f),
       The(id) + " vit " + fmtYears(STATS[id].lifeCaptive) + " " + where + (isDomestic(id) ? "." : ", contre " + fmtYears(STATS[id].lifeWild) + " dans la nature."), id);
-  },
-  function wildVsCaptive() {
-    var id = FOCUS || pick(wildIds()), s = STATS[id];
-    if (isDomestic(id)) return null;
-    if (s.lifeCaptive[1] <= s.lifeWild[1]) return null;
-    var gapPct = Math.round((mid(s.lifeCaptive) / mid(s.lifeWild) - 1) * 100);
-    var ratio = mid(s.lifeCaptive) / mid(s.lifeWild);
-    var opts = ["Au moins trois fois plus longtemps en captivité", "Environ deux fois plus longtemps en captivité", "Un peu plus longtemps en captivité", "Plus longtemps dans la nature"];
-    var correct = ratio >= 2.6 ? opts[0] : ratio >= 1.6 ? opts[1] : opts[2];
-    return single("Espèces · longévité", "Nature ou captivité : où " + the(id) + " vit-" + pron(id) + " le plus longtemps ?", correct, opts.filter(function (o) { return o !== correct; }),
-      "Dans la nature : " + fmtYears(s.lifeWild) + ". En captivité : " + fmtYears(s.lifeCaptive) + " (soins, nourriture régulière, pas de prédateurs).", id);
   },
   function diet() {
     var id = FOCUS || pick(statIds()), d = STATS[id].diet;
@@ -3731,7 +3815,6 @@ var GEN_ESPECES = [
 
 function namedIndiv() { return INDIVIDUS.filter(function (i) { return !i.group; }); }
 function focusIndiv() { return namedIndiv().filter(function (i) { return !FOCUS || i.species === FOCUS; }); }
-var ORIGINS = ["Né au parc", "Centre de soins de La Garenne", "Wildnispark Zurich", "Tierpark Neumünster (Allemagne)", "Un parc en Espagne", "Autriche", "Parc de Sainte-Croix"];
 
 var GEN_INDIV = [
   function whoIs() {
@@ -3740,27 +3823,14 @@ var GEN_INDIV = [
     return single("Pensionnaires", ind.name + ", c'est…", spName(ind.species), others, ind.name + " : " + ind.trait, ind.species);
   },
   function guessWho() {
-    var all = namedIndiv(), ind = pick(all);
+    var all = namedIndiv(), ind = pick(focusIndiv());
+    if (!ind) return null;
     var same = shuffle(all.filter(function (i) { return i !== ind && i.species === ind.species; }));
     var near = shuffle(all.filter(function (i) { return i.species !== ind.species && spClass(i.species) === spClass(ind.species); }));
     var wrong = same.concat(near).slice(0, 3).map(function (i) { return i.name; });
     if (wrong.length < 3) return null;
     return single("Pensionnaires · " + spName(ind.species), "Qui suis-je ? « " + ind.trait + " »", ind.name, wrong,
       "C'est " + ind.name + " (" + lc(spName(ind.species)) + ").", ind.species);
-  },
-  function origin() {
-    var ind = pick(focusIndiv().filter(function (i) { return i.origin; }));
-    if (!ind) return null;
-    var wrong = shuffle(ORIGINS.filter(function (o) { return o !== ind.origin; })).slice(0, 3);
-    return single("Pensionnaires · origine", "D'où vient " + ind.name + " (" + lc(spName(ind.species)) + ") ?", ind.origin, wrong,
-      ind.name + " : " + lc(ind.origin) + (ind.bornText ? ", " + ind.bornText : "") + ".", ind.species);
-  },
-  function year() {
-    var ind = pick(focusIndiv().filter(function (i) { return i.born; }));
-    if (!ind) return null;
-    var deltas = shuffle([-3, -2, -1, 1, 2, 3]).slice(0, 3);
-    return single("Pensionnaires · âge", "En quelle année est " + (ind.sex === "f" ? "née " : "né ") + ind.name + " (" + lc(spName(ind.species)) + ") ?", String(ind.born),
-      deltas.map(function (d) { return String(ind.born + d); }), ind.name + " est " + ind.bornText + ".", ind.species);
   },
   function howMany() {
     var counts = { "buse": 6, "sanglier": 6, "grand-duc": 3, "raton": 3, "chat-forestier": 3 };
@@ -3804,13 +3874,6 @@ var GEN_PETITS = [
       spName(ids[0]) + " : " + fmtWeight(STATS[ids[0]].weight) + " · " + spName(ids[1]) + " : " + fmtWeight(STATS[ids[1]].weight), best);
     return q;
   },
-  function duelOld() {
-    var ids = pickDistinct(wildIds(), function (id) { return mid(STATS[id].lifeWild); }, 2, 1.6, 10);
-    if (!ids) return null;
-    var best = mid(STATS[ids[0]].lifeWild) > mid(STATS[ids[1]].lifeWild) ? ids[0] : ids[1];
-    return single("Duel · longévité", "Duel ! Qui vit en général le plus longtemps dans la nature ?", spName(best), [spName(ids[0] === best ? ids[1] : ids[0])],
-      spName(ids[0]) + " : " + fmtYears(STATS[ids[0]].lifeWild) + " · " + spName(ids[1]) + " : " + fmtYears(STATS[ids[1]].lifeWild), best);
-  },
   function duelBig() {
     var pool = statIds().filter(function (x) { return STATS[x].size.label === "Hauteur au garrot" || STATS[x].size.label === "Envergure"; });
     var lbl = pick(["Hauteur au garrot", "Envergure"]);
@@ -3831,11 +3894,6 @@ var GEN_PETITS = [
       : d === "Omnivore" ? ["Seulement des graines", "Seulement des poissons"]
       : d === "Herbivore" ? ["De la viande", "Des poissons"] : ["De la viande", "Des poissons"];
     return single("Petits explorateurs", "Que mange " + the(id) + " ?", correct, wrong, The(id) + " mange : " + correct.toLowerCase() + ".", id);
-  },
-  function whoIsKid() {
-    var ind = pick(namedIndiv());
-    var others = shuffle(statIds().filter(function (x) { return x !== ind.species; })).slice(0, 2).map(spName);
-    return single("Petits explorateurs", ind.name + ", c'est…", spName(ind.species), others, ind.name + " : " + ind.trait, ind.species);
   },
   function ficheKid() {
     var id = pick(Object.keys(FICHES)), qq = FICHES[id].quiz[0];
@@ -3863,8 +3921,8 @@ function makeQuiz(kind, arg) {
   if (kind === "species") {
     FICHES[arg].quiz.forEach(function (qq) { push(single("Fiche · " + spName(arg), qq.q, qq.o[qq.a], qq.o.filter(function (o, i) { return i !== qq.a; }), qq.e, arg), true); });
     FOCUS = arg;
-    if (STATS[arg]) ["weightOf", "captive", "wildVsCaptive", "diet", "activity"].forEach(function (n) { for (var t = 0; t < 4; t++) { var q = quizGen(n)(); if (q) { push(q, true); break; } } });
-    for (var t = 0; t < 12; t++) { push(quizGen("origin")(), true); push(quizGen("year")(), true); }
+    if (STATS[arg]) ["weightOf", "captive", "diet", "activity"].forEach(function (n) { for (var t = 0; t < 4; t++) { var q = quizGen(n)(); if (q) { push(q, true); break; } } });
+    for (var t = 0; t < 12; t++) push(quizGen("guessWho")(), true);
     FOCUS = "";
     return shuffle(list).slice(0, QUIZ_LEN);
   }
@@ -3959,6 +4017,41 @@ var CLASS_GROUPS = [
   { label: "Reptiles et amphibiens", cls: ["Reptile", "Amphibien"] },
   { label: "Races de la fermette", cls: ["Race domestique"] }
 ];
+// La mission du parc : faits relus sur lagarenne.ch le 11 décembre 2026 (pages « À propos », « Soin, conservation & réintroduction », « Hôpital de la faune sauvage », « Programmes de reproduction et de réintroduction »).
+var MISSIONS = [
+  { n: "1", t: "Soigner et relâcher", d: "Le centre de soins recueille chaque année plusieurs centaines d'animaux sauvages blessés ou affaiblis. Les soins sont gratuits, et le but est toujours le même : les relâcher dans la nature." },
+  { n: "2", t: "Offrir un refuge", d: "Certains animaux sont trop fragiles pour repartir. Ils restent au parc : plus de 8 animaux sur 10 que tu vois ici viennent du centre de soins." },
+  { n: "3", t: "Aider des espèces rares", d: "Le parc élève des espèces menacées avec d'autres parcs d'Europe. Sur 26 gypaètes barbus nés ici, 13 ont été relâchés dans la nature." },
+  { n: "4", t: "Faire connaître", d: "Montrer les animaux de Suisse et raconter leur histoire, pour donner envie de les protéger. Ta visite en fait partie !" }
+];
+var MISSION_WHY = [
+  { t: "Ils sont blessés pour toujours", d: "Un oiseau qui ne vole plus ne peut plus chasser ni fuir. Les buses du parc, par exemple, ne pourraient plus vivre dans la nature.", sp: "buse", cta: "Voir les buses" },
+  { t: "Ils sont trop habitués aux humains", d: "Un animal qui n'a plus peur de nous se met en danger. Les laies du parc sont trop sociables pour être relâchées.", sp: "sanglier", cta: "Voir les sangliers" },
+  { t: "Ils aident leur espèce", d: "Certains animaux rares sont élevés dans des parcs pour que leurs petits repeuplent la nature : 13 gypaètes nés ici ont été relâchés.", sp: "gypaete", cta: "Voir le gypaète" }
+];
+var MISSION_STEPS = [
+  { n: "1", t: "L'arrivée", d: "L'équipe demande à la personne qui l'apporte où et comment l'animal a été trouvé." },
+  { n: "2", t: "L'examen", d: "Les vétérinaires l'examinent pour comprendre ce qu'il a, et s'il pourra repartir un jour." },
+  { n: "3", t: "Les soins", d: "Il reste au centre de soins, de quelques jours à plusieurs mois." },
+  { n: "4", t: "La remise en forme", d: "Une fois guéris, certains doivent encore se réentraîner : voler, chasser, courir." },
+  { n: "5", t: "Le relâcher", d: "Si possible à l'endroit même où l'animal a été trouvé." }
+];
+var MISSION_DATES = [
+  { y: "1965", d: "Erwin Meier crée à Le Vaud un petit parc de 6100 m² consacré à la faune locale, refuge et hôpital pour animaux sauvages." },
+  { y: "1972", d: "La Garenne est la première station de Suisse à contribuer au projet européen de réintroduction du gypaète barbu dans les Alpes." },
+  { y: "1977", d: "Le parc est reconnu d'utilité publique." },
+  { y: "1989", d: "Une femelle gypaète née au parc est lâchée ; elle élèvera le premier petit en liberté depuis la disparition de l'espèce des Alpes, en 1913." },
+  { y: "1998", d: "Création de la Fondation, pour assurer la pérennité du parc." },
+  { y: "2016", d: "Ouverture du nouveau parc en mars, sur 3 hectares." },
+  { y: "2019", d: "Accréditation par l'Association européenne des zoos et aquariums (EAZA), en mai." }
+];
+var MISSION_GUIDE = [
+  { t: "Réintroduction et renforcement", d: "Gypaète barbu : 26 oiseaux reproduits et élevés au parc, dont 13 relâchés dans la nature et 13 versés au programme de reproduction en parc animalier. Certains ont formé de nouveaux couples en liberté." },
+  { t: "Élevage coordonné en Europe", d: "Le parc participe à des programmes européens d'élevage (EEP), notamment pour le lynx des Carpates : les naissances sont décidées à l'échelle du réseau, pas parc par parc." },
+  { t: "Pourquoi tous ne repartent pas", d: "Un animal trop handicapé ou trop habitué à l'humain ne survivrait pas. Le parc le garde comme ambassadeur de son espèce : c'est le cas de plus de 80 % des pensionnaires." },
+  { t: "Ce qu'il ne faut pas affirmer", d: "Le parc ne publie pas de taux de relâcher : ne donne pas de pourcentage. Dis simplement que le relâcher est le but de chaque prise en charge." }
+];
+var MISSION_FOUND = "https://www.lagarenne.ch/soins-conservation-et-reintroduction/si-je-trouve-un-animal/";
 var PROGRAMS = [
   { t: "Gypaète barbu", sp: "gypaete", d: "La Garenne collabore avec la Fondation Pro Gypaète : les jeunes nés au parc rejoignent le réseau européen d'élevage et sont relâchés dans les Alpes." },
   { t: "Lynx d'Europe", sp: "lynx", d: "Igor et Rimava forment un couple : La Garenne participe au programme européen Linking Lynx." },
@@ -4003,6 +4096,10 @@ INDIVIDUS.filter(function (i) { return !i.group && FICHES[i.species]; }).forEach
 SECTORS.filter(function (z) { return z.key !== "all"; }).forEach(function (z) {
   CARDS.push({ cat: "parc", sp: "", q: "Quelles espèces trouve-t-on dans le secteur « " + z.label + " » ?", a: ANIMALS.filter(function (a) { return a.sector === z.key; }).map(function (a) { return a.name; }).join(", ") + "." });
 });
+CARDS.push({ cat: "parc", sp: "", q: "Quelles sont les quatre missions du parc ?", a: "Soigner et relâcher ; offrir un refuge aux animaux qui ne peuvent plus vivre seuls ; aider des espèces rares (conservation et recherche) ; faire connaître (sensibilisation et éducation)." });
+CARDS.push({ cat: "parc", sp: "", q: "Quelle part des animaux du parc vient du centre de soins ?", a: "Plus de 80 % : trop fragiles pour être relâchés, ils ont trouvé refuge au parc." });
+CARDS.push({ cat: "parc", sp: "gypaete", q: "Combien de gypaètes sont nés au parc, et combien ont été relâchés ?", a: "26 nés et élevés au parc : 13 relâchés dans la nature, 13 versés au programme de reproduction en parc animalier." });
+MISSION_DATES.forEach(function (m) { CARDS.push({ cat: "parc", sp: "", q: "Histoire du parc : que s'est-il passé en " + m.y + " ?", a: m.d }); });
 PROGRAMS.forEach(function (g) { CARDS.push({ cat: "parc", sp: g.sp, q: g.t + " : quel programme faut-il savoir expliquer ?", a: g.d }); });
 CARDS.push({ cat: "parc", sp: "", q: "Combien d'espèces le parc présente-t-il dans ce carnet, et combien sont des races domestiques ?", a: ANIMALS.length + " espèces, dont " + ANIMALS.filter(function (a) { return a.cls === "Race domestique"; }).length + " races domestiques à la fermette." });
 var REV_SIZE = 10;
@@ -4029,13 +4126,13 @@ class Component extends DCLogic {
     space = this.spaceOf(r.view, r.nat ? "nat" : space);
     var d0 = revDeck("all", "");
     this.state = { space: space, revTheme: "all", revSp: "", revDeck: d0.deck, revPool: d0.pool, revPos: 0, revFlip: false, revKnown: 0, revCount: d0.deck.length, view: r.view, seen: saved.seen || [], qGoodAll: saved.goodAll || 0, qNewBadge: "", sector: "all", spot: 24, answers: {}, funIdx: Math.floor(Math.random() * FUN_LIST.length),
-      traceCat: "all", traceAns: {}, statSort: "name", natTab: "sp", carnetZone: "all", badgesOpen: false, qPhase: "setup", qList: [], qI: 0, qLabel: "", qKind: "global", qArg: "", qq: null, qGood: 0, qTotal: 0, qStreak: 0, qBest: saved.best || 0 };
+      traceCat: "all", traceAns: {}, statSort: "name", natTab: "sp", moreOpen: false, carnetZone: "all", badgesOpen: false, qPhase: "setup", qList: [], qI: 0, qLabel: "", qKind: "global", qArg: "", qq: null, qGood: 0, qTotal: 0, qStreak: 0, qBest: saved.best || 0 };
   }
   // Adresses : #lynx (fiche), #pensionnaires, #chiffres, #quiz, #plan ; ?mode=nat pour le mode naturaliste.
   readRoute() {
     var h = "", nat = false;
     try { h = decodeURIComponent((window.location.hash || "").slice(1)); nat = /[?&]mode=nat/.test(window.location.search); } catch (e) {}
-    var map = { "pensionnaires": "indiv", "chiffres": "stats", "quiz": "quiz", "carnet": "carnet", "traces": "traces", "plan": "home", "animaux": "home", "visite": "home", "naturaliste": "nat", "parc": "parc", "reviser": "reviser", "": "start" };
+    var map = { "pensionnaires": "indiv", "chiffres": "stats", "quiz": "quiz", "carnet": "carnet", "traces": "traces", "plan": "home", "animaux": "home", "visite": "home", "naturaliste": "nat", "parc": "parc", "mission": "mission", "reviser": "reviser", "": "start" };
     var view = map[h] !== undefined ? map[h] : (FICHES[h] ? h : "start");
     return { view: view, anchor: (h === "plan" || h === "animaux") ? h : null, nat: nat };
   }
@@ -4082,7 +4179,7 @@ class Component extends DCLogic {
     } catch (e) {}
   }
   go(view, anchor) {
-    this.setState({ view: view, natTab: "sp" });
+    this.setState({ view: view, natTab: "sp", moreOpen: false });
     this.setSpace(this.spaceOf(view, this.state.space));
     try {
       var slug = { "start": "", "nat": "naturaliste", "home": anchor || "visite", "indiv": "pensionnaires", "stats": "chiffres", "quiz": "quiz", "carnet": "carnet" }[view];
@@ -4492,19 +4589,22 @@ class Component extends DCLogic {
       { key: "parc", label: "Le parc", icon: ICONS.plan, go: function () { self.go("parc"); } },
       { key: "reviser", label: "Réviser", icon: ICONS.quiz, go: function () { self.go("reviser"); } },
       { key: "stats", label: "Chiffres", icon: ICONS.carnet, go: function () { self.go("stats"); } },
-      { key: "indiv", label: "Pensionnaires", icon: ICONS.plus, go: function () { self.go("indiv"); } }
+      { key: "more", label: "Plus", icon: ICONS.plus, go: function () { self.setState({ moreOpen: !self.state.moreOpen }); } }
     ] : [
       { key: "home", label: "Animaux", icon: ICONS.animaux, go: function () { self.go("home", "animaux"); } },
       { key: "plan", label: "Plan", icon: ICONS.plan, go: function () { self.go("home", "plan"); } },
       { key: "quiz", label: "Quiz", icon: ICONS.quiz, go: function () { self.go("quiz"); } },
       { key: "carnet", label: "Carnet " + st.seen.length + "/" + ANIMALS.length, icon: ICONS.carnet, go: function () { self.go("carnet"); } },
-      { key: "more", label: "Plus", icon: ICONS.plus, go: function () { self.go(st.view === "indiv" ? "traces" : "indiv"); } }
+      { key: "more", label: "Plus", icon: ICONS.plus, go: function () { self.setState({ moreOpen: !self.state.moreOpen }); } }
     ];
-    var activeTab = isNatSpace ? (["parc", "reviser", "stats", "indiv"].indexOf(st.view) >= 0 ? st.view : "nat")
-      : st.view === "quiz" ? "quiz" : st.view === "carnet" ? "carnet" : (st.view === "indiv" || st.view === "traces") ? "more" : "home";
+    var moreViews = isNatSpace ? ["indiv", "mission"] : ["indiv", "traces", "mission"];
+    var moreItems = [{ view: "indiv", label: "Nos pensionnaires" }, { view: "traces", label: "Clé des traces" }, { view: "mission", label: "La mission du parc" }]
+      .filter(function (m) { return moreViews.indexOf(m.view) >= 0; }).map(function (m) { return { label: m.label, go: function () { self.go(m.view); } }; });
+    var activeTab = moreViews.indexOf(st.view) >= 0 ? "more" : isNatSpace ? (["parc", "reviser", "stats"].indexOf(st.view) >= 0 ? st.view : "nat")
+      : st.view === "quiz" ? "quiz" : st.view === "carnet" ? "carnet" : "home";
     var tabs = tabDefs.map(function (t) {
       var on = t.key === activeTab;
-      return { label: t.key === "more" ? (st.view === "indiv" ? "Traces" : "Pensionnaires") : t.label, icon: t.icon, go: t.go, current: on ? "page" : "false",
+      return { label: t.label, icon: t.icon, go: t.go, current: on ? "page" : "false",
         style: "flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 6px 2px; min-height: 52px; border: 0; border-radius: 14px; " + (on ? "background: #3F7D58; color: #FFFFFF;" : "background: transparent; color: #D5E0DA;") };
     });
 
@@ -4545,11 +4645,11 @@ class Component extends DCLogic {
         img: imgOf("gypaete"), pos: POS["gypaete"] || "50% 50%", go: function () { self.go("nat"); } }
     ];
     var navDefs = st.view === "start" ? [] : isNatSpace ? [
-      { label: "Les espèces", view: "nat" }, { label: "Le parc", view: "parc" }, { label: "Pensionnaires", view: "indiv" },
+      { label: "Les espèces", view: "nat" }, { label: "Le parc", view: "parc" }, { label: "La mission", view: "mission" }, { label: "Pensionnaires", view: "indiv" },
       { label: "Espèces en chiffres", view: "stats" }, { label: "Réviser", view: "reviser" }
     ] : [
       { label: "Les animaux", view: "home" }, { label: "Plan du parc", view: "home", anchor: "plan" }, { label: "Pensionnaires", view: "indiv" },
-      { label: "Quiz", view: "quiz" }, { label: "Traces", view: "traces" }, { label: "Mon carnet · " + st.seen.length + "/" + ANIMALS.length, view: "carnet" }
+      { label: "Quiz", view: "quiz" }, { label: "Traces", view: "traces" }, { label: "La mission", view: "mission" }, { label: "Mon carnet · " + st.seen.length + "/" + ANIMALS.length, view: "carnet" }
     ];
     var navItems = navDefs.map(function (n) {
       var on = !n.anchor && st.view === n.view;
@@ -4557,6 +4657,7 @@ class Component extends DCLogic {
     });
     var natTiles = [
       { title: "Le parc à connaître", text: "Secteurs, programmes, origine des pensionnaires.", cta: "Ouvrir", go: function () { self.go("parc"); } },
+      { title: "La mission du parc", text: "Soins, refuge, réintroduction : ce qu'il faut savoir expliquer.", cta: "Lire", go: function () { self.go("mission"); } },
       { title: "Réviser", text: CARDS.length + " cartes de révision, par séries de " + REV_SIZE + ".", cta: "S'entraîner", go: function () { self.startRev("all", ""); self.go("reviser"); } },
       { title: "Espèces en chiffres", text: "Poids, longévité, reproduction : le tableau comparatif.", cta: "Comparer", go: function () { self.go("stats"); } },
       { title: "Nos pensionnaires", text: "Chaque animal nommé, son histoire et ses signes distinctifs.", cta: "Les reconnaître", go: function () { self.go("indiv"); } }
@@ -4609,8 +4710,12 @@ class Component extends DCLogic {
     };
 
     return {
-      isStart: st.view === "start", isNatHub: st.view === "nat", isParc: st.view === "parc", isRev: st.view === "reviser",
-      spaces: spaces, navItems: navItems, hasTabs: st.view !== "start", natTiles: natTiles, natGroups: natGroups,
+      isStart: st.view === "start", isNatHub: st.view === "nat", isParc: st.view === "parc", isMission: st.view === "mission", isRev: st.view === "reviser",
+      spaces: spaces, navItems: navItems, hasTabs: st.view !== "start", moreOpen: !!st.moreOpen, moreItems: moreItems, natTiles: natTiles, natGroups: natGroups,
+      missionWhy: MISSION_WHY.map(function (w) { return { t: w.t, d: w.d, cta: w.cta + " →", open: function () { self.go(w.sp); } }; }),
+      missions: MISSIONS, missionSteps: MISSION_STEPS, missionDates: MISSION_DATES, missionGuide: MISSION_GUIDE, missionFound: MISSION_FOUND,
+      missionNat: isNatSpace, missionKicker: isNatSpace ? "Espace naturaliste" : "Espace visiteur", goMission: function () { self.go("mission"); },
+      missionGypaete: function () { self.go("gypaete"); },
       parcNumbers: parcNumbers, parcSectors: parcSectors, parcPrograms: parcPrograms, parcOrigins: parcOrigins, rev: rev,
       spaceLabel: st.view === "start" ? "Carnet de faune" : isNatSpace ? "Espace naturaliste" : "Espace visiteur",
       goStart: function () { self.go("start"); },
