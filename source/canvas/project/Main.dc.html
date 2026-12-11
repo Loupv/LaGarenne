@@ -286,19 +286,6 @@ details summary{cursor:pointer}
       </div>
     </section>
 
-    <section style="max-width: 1200px; margin: 0 auto; padding: 20px 20px 0;">
-      <div style="background: #FFFFFF; border: 1px solid #E3DFD3; border-radius: 24px; padding: 18px 22px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between;">
-        <div style="flex: 1 1 320px; min-width: 0;">
-          <h2 style="margin: 0; font-family: 'Lilita One', system-ui, sans-serif; font-weight: 400; font-size: 24px; letter-spacing: 0.4px; color: #202020;">Préparer ma visite</h2>
-          <p style="margin: 4px 0 0; font-size: 15px; color: #364153;"><strong>Ouvert de 9h30 à 17h, fermé le lundi</strong> (sauf vacances et jours fériés), selon le site du parc : vérifie avant de partir. Sur place, ouvre « Carnet » en bas de l'écran et coche chaque animal que tu vois !</p>
-        </div>
-        <div style="display: flex; flex-wrap: wrap; gap: 10px;">
-          <a href="https://www.lagarenne.ch/visiter-le-parc/preparez-votre-visite/" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; background: #111C1C; color: #FFFFFF; border: 2px solid #111C1C; border-radius: 999px; padding: 10px 18px; min-height: 44px; font-size: 15px; font-weight: 700; text-decoration: none;">Horaires et accès</a>
-          <a href="https://www.lagarenne.ch/produit/billets" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; background: #FFFFFF; color: #111C1C; border: 2px solid #111C1C; border-radius: 999px; padding: 10px 18px; min-height: 44px; font-size: 15px; font-weight: 700; text-decoration: none;">Billets</a>
-        </div>
-      </div>
-    </section>
-
     <section id="plan" style="max-width: 1200px; margin: 0 auto; padding: 40px 20px 8px; scroll-margin-top: 16px;">
       <h2 style="margin: 0; font-family: 'Lilita One', system-ui, sans-serif; font-weight: 400; font-size: 36px; letter-spacing: 0.6px; color: #202020;">Où trouver chaque animal&nbsp;?</h2>
       <p style="margin: 6px 0 20px; font-size: 16px; color: #364153;">Touche un numéro du plan pour voir qui y vit, puis ouvre sa fiche.</p>
@@ -501,28 +488,72 @@ details summary{cursor:pointer}
     </main>
   </sc-if>
 
-  <!-- ===================== QUIZ INFINI ===================== -->
+  <!-- ===================== QUIZ ===================== -->
   <sc-if value="{{isQuiz}}" hint-placeholder-val="{{false}}">
     <section style="background: #3F7D58; color: #FFFFFF;">
       <div style="max-width: 1200px; margin: 0 auto; padding: 40px 20px 44px;">
-        <h1 style="margin: 0; font-family: 'Lilita One', system-ui, sans-serif; font-weight: 400; font-size: 48px; line-height: 1.05; letter-spacing: 0.8px;">Quiz infini</h1>
-        <p style="margin: 12px 0 0; font-size: 18px; max-width: 680px; color: #EAF4EE;">Des questions sans fin sur nos pensionnaires et les espèces du parc. Jusqu'où ira ta série ?</p>
+        <h1 style="margin: 0; font-family: 'Lilita One', system-ui, sans-serif; font-weight: 400; font-size: 48px; line-height: 1.05; letter-spacing: 0.8px;">Quiz</h1>
+        <p style="margin: 12px 0 0; font-size: 18px; max-width: 680px; color: #EAF4EE;">Choisis ton quiz : tout le parc mélangé, un sujet précis ou une seule espèce. Dix questions au maximum.</p>
       </div>
     </section>
     <main style="max-width: 860px; margin: 0 auto; padding: 28px 20px 64px; display: flex; flex-direction: column; gap: 18px;">
-      <div class="lg-nav" style="display: flex; flex-wrap: nowrap; overflow-x: auto; gap: 8px; align-items: center;">
-        <sc-for list="{{qModes}}" as="m" hint-placeholder-count="4">
-          <button onClick="{{m.pick}}" aria-pressed="{{m.active}}" style="{{m.style}}">{{m.label}}</button>
-        </sc-for>
+      <sc-if value="{{qz.setup}}" hint-placeholder-val="{{false}}">
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px;">
+          <button onClick="{{qz.startGlobal}}" style="text-align: left; border: 2px solid #111C1C; border-radius: 24px; padding: 18px 20px; display: flex; flex-direction: column; gap: 4px; color: #111C1C; background: #E8A33D; box-shadow: 4px 4px 0 #111C1C;">
+            <span style="font-family: 'Lilita One', system-ui, sans-serif; font-weight: 400; font-size: 26px; letter-spacing: 0.4px;">Quiz global</span>
+            <span style="font-size: 15px;">Dix questions tirées au hasard parmi tous les sujets.</span>
+          </button>
+          <button onClick="{{qz.startPetits}}" style="text-align: left; border: 2px solid #111C1C; border-radius: 24px; padding: 18px 20px; display: flex; flex-direction: column; gap: 4px; color: #111C1C; background: #FFFFFF; box-shadow: 4px 4px 0 #3F7D58;">
+            <span style="font-family: 'Lilita One', system-ui, sans-serif; font-weight: 400; font-size: 26px; letter-spacing: 0.4px;">Petits explorateurs</span>
+            <span style="font-size: 15px;">Des duels et des questions simples, pour les plus jeunes.</span>
+          </button>
+        </div>
+        <section>
+          <h2 style="margin: 8px 0 10px; font-family: 'Lilita One', system-ui, sans-serif; font-weight: 400; font-size: 24px; letter-spacing: 0.4px; color: #202020;">Un sujet</h2>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+            <sc-for list="{{qz.topics}}" as="t" hint-placeholder-count="5">
+              <button onClick="{{t.pick}}" style="background: #FFFFFF; color: #111C1C; border: 2px solid #111C1C; border-radius: 999px; padding: 10px 16px; min-height: 44px; font-size: 15px; font-weight: 700;">{{t.label}}</button>
+            </sc-for>
+          </div>
+        </section>
+        <section>
+          <h2 style="margin: 8px 0 10px; font-family: 'Lilita One', system-ui, sans-serif; font-weight: 400; font-size: 24px; letter-spacing: 0.4px; color: #202020;">Une espèce</h2>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+            <sc-for list="{{qz.species}}" as="a" hint-placeholder-count="12">
+              <button onClick="{{a.pick}}" style="background: #F1EEE4; color: #111C1C; border: 0; border-radius: 999px; padding: 8px 14px; min-height: 40px; font-size: 14px; font-weight: 600;">{{a.label}}</button>
+            </sc-for>
+          </div>
+        </section>
+      </sc-if>
+      <sc-if value="{{qz.ended}}" hint-placeholder-val="{{false}}">
+        <section style="position: relative; background: #FFFFFF; border: 2px solid #111C1C; border-radius: 26px; box-shadow: 6px 6px 0 #3F7D58; padding: 28px 24px;">
+          <sc-if value="{{qz.endParty}}" hint-placeholder-val="{{false}}">
+            <div class="lg-confetti" aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 0; height: 0; pointer-events: none;">
+              <sc-for list="{{qz.confetti}}" as="c" hint-placeholder-count="14"><span style="{{c.style}}"></span></sc-for>
+            </div>
+          </sc-if>
+          <p style="margin: 0; font-size: 13px; font-weight: 700; letter-spacing: 0.8px; text-transform: uppercase; color: #3F7D58;">Résultat</p>
+          <h2 style="margin: 6px 0 0; font-family: 'Lilita One', system-ui, sans-serif; font-weight: 400; font-size: 40px; letter-spacing: 0.5px; color: #111C1C;">{{qz.endTitle}}</h2>
+          <p role="status" style="margin: 8px 0 0; font-size: 18px; color: #364153;">{{qz.endText}}</p>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px;">
+            <button onClick="{{qz.replay}}" style="background: #E8A33D; color: #111C1C; border: 2px solid #111C1C; border-radius: 999px; padding: 10px 22px; min-height: 44px; font-size: 15px; font-weight: 700;">Rejouer ce quiz</button>
+            <button onClick="{{qz.quit}}" style="background: #FFFFFF; color: #111C1C; border: 2px solid #111C1C; border-radius: 999px; padding: 10px 16px; min-height: 44px; font-size: 15px; font-weight: 700;">Choisir un autre quiz</button>
+          </div>
+        </section>
+      </sc-if>
+      <sc-if value="{{qz.playing}}" hint-placeholder-val="{{true}}">
+      <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;">
+        <span style="font-family: 'Lilita One', system-ui, sans-serif; font-weight: 400; font-size: 22px; color: #111C1C;">{{qz.label}}</span>
+        <button onClick="{{qz.quit}}" style="background: transparent; color: #364153; border: 2px solid #D9D3C3; border-radius: 999px; padding: 8px 14px; min-height: 40px; font-size: 14px; font-weight: 600;">Changer de quiz</button>
       </div>
       <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px;">
         <div style="background: #FFFFFF; border: 1px solid #E3DFD3; border-radius: 18px; padding: 12px 16px;">
-          <div style="font-size: 13px; color: #5B6472;">Bonnes réponses</div>
-          <div style="font-family: 'Lilita One', system-ui, sans-serif; font-weight: 400; font-size: 28px;">{{qz.good}} / {{qz.total}}</div>
+          <div style="font-size: 13px; color: #5B6472;">Question</div>
+          <div style="font-family: 'Lilita One', system-ui, sans-serif; font-weight: 400; font-size: 28px;">{{qz.pos}} / {{qz.len}}</div>
         </div>
         <div style="background: #FFFFFF; border: 1px solid #E3DFD3; border-radius: 18px; padding: 12px 16px;">
-          <div style="font-size: 13px; color: #5B6472;">Série en cours</div>
-          <div style="font-family: 'Lilita One', system-ui, sans-serif; font-weight: 400; font-size: 28px; color: #3F7D58;">{{qz.streak}}</div>
+          <div style="font-size: 13px; color: #5B6472;">Bonnes réponses</div>
+          <div style="font-family: 'Lilita One', system-ui, sans-serif; font-weight: 400; font-size: 28px; color: #3F7D58;">{{qz.good}}</div>
         </div>
         <div style="background: #E8A33D; border: 1px solid #111C1C; border-radius: 18px; padding: 12px 16px;">
           <div style="font-size: 13px; color: #2B2112;">Meilleure série</div>
@@ -570,6 +601,7 @@ details summary{cursor:pointer}
           </div>
         </div>
       </section>
+      </sc-if>
     </main>
   </sc-if>
 
@@ -578,7 +610,7 @@ details summary{cursor:pointer}
     <section style="background: #3F7D58; color: #FFFFFF;">
       <div style="max-width: 1200px; margin: 0 auto; padding: 40px 20px 36px;">
         <h1 style="margin: 0; font-family: 'Lilita One', system-ui, sans-serif; font-weight: 400; font-size: 48px; line-height: 1.05; letter-spacing: 0.8px;">Mon carnet de visite</h1>
-        <p style="margin: 12px 0 0; font-size: 18px; max-width: 680px; color: #EAF4EE;">Coche chaque animal que tu vois au parc : son tampon s'allume. Gagne des badges en visitant et en jouant au quiz ! Tout reste sur ce téléphone.</p>
+        <p style="margin: 12px 0 0; font-size: 18px; max-width: 680px; color: #EAF4EE;">Coche chaque animal que tu vois au parc : son tampon s'allume. Tout reste sur ce téléphone.</p>
         <div style="margin-top: 20px; max-width: 520px;">
           <div style="display: flex; justify-content: space-between; font-weight: 700;"><span>{{seenCount}} / {{totalCount}} animaux vus</span><span>{{seenPct}} %</span></div>
           <div style="height: 14px; background: rgba(255,255,255,0.25); border-radius: 999px; margin-top: 6px; overflow: hidden;"><div style="{{seenBar}}"></div></div>
@@ -587,22 +619,13 @@ details summary{cursor:pointer}
     </section>
     <main style="max-width: 1200px; margin: 0 auto; padding: 28px 20px 64px; display: flex; flex-direction: column; gap: 28px;">
       <section>
-        <h2 style="margin: 0 0 14px; font-family: 'Lilita One', system-ui, sans-serif; font-weight: 400; font-size: 30px; letter-spacing: 0.6px; color: #202020;">Mes badges · {{badgeCount}} / {{badgeTotal}}</h2>
-        <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(155px, 1fr)); gap: 10px;">
-          <sc-for list="{{badges}}" as="b" hint-placeholder-count="8">
-            <div style="{{b.style}}">
-              <svg width="44" height="44" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 14 7 22l5-3 5 3-1.5-8" fill="{{b.ribbon}}" stroke="#111C1C" stroke-width="1.2" stroke-linejoin="round"></path><circle cx="12" cy="9" r="6.5" fill="{{b.medal}}" stroke="#111C1C" stroke-width="1.2"></circle><path d="M12 5.6l1 2.1 2.3.3-1.7 1.6.4 2.3-2-1.1-2 1.1.4-2.3-1.7-1.6 2.3-.3z" fill="{{b.star}}"></path></svg>
-              <div>
-                <div style="font-weight: 700; font-size: 15px;">{{b.label}}</div>
-                <div style="font-size: 13px; opacity: 0.85;">{{b.desc}}</div>
-              </div>
-            </div>
+        <h2 style="margin: 0 0 6px; font-family: 'Lilita One', system-ui, sans-serif; font-weight: 400; font-size: 30px; letter-spacing: 0.6px; color: #202020;">Les animaux à cocher</h2>
+        <p style="margin: 0 0 12px; font-size: 15px; color: #364153;">Dans l'ordre des numéros du plan. Touche « J'ai vu ! » quand tu as repéré l'animal.</p>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px;" role="group" aria-label="Zone du parc">
+          <sc-for list="{{carnetZones}}" as="z" hint-placeholder-count="5">
+            <button onClick="{{z.pick}}" aria-pressed="{{z.pressed}}" style="{{z.style}}">{{z.label}} · {{z.count}}</button>
           </sc-for>
         </div>
-      </section>
-      <section>
-        <h2 style="margin: 0 0 6px; font-family: 'Lilita One', system-ui, sans-serif; font-weight: 400; font-size: 30px; letter-spacing: 0.6px; color: #202020;">Mon parcours</h2>
-        <p style="margin: 0 0 14px; font-size: 15px; color: #364153;">Dans l'ordre des numéros du plan. Touche « J'ai vu ! » quand tu as repéré l'animal.</p>
         <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 10px;">
           <sc-for list="{{stamps}}" as="t" hint-placeholder-count="12">
             <div style="{{t.boxStyle}}">
@@ -618,6 +641,26 @@ details summary{cursor:pointer}
           </sc-for>
         </div>
         <button onClick="{{resetCarnet}}" style="margin-top: 20px; background: none; border: 0; color: #5B6472; text-decoration: underline; font-size: 14px; min-height: 44px;">Recommencer mon carnet</button>
+      </section>
+      <section>
+        <button onClick="{{toggleBadges}}" aria-expanded="{{badgesOpenAttr}}" style="width: 100%; text-align: left; background: #FFFFFF; color: #111C1C; border: 2px solid #111C1C; border-radius: 20px; padding: 14px 18px; min-height: 56px; display: flex; align-items: center; justify-content: space-between; gap: 12px;">
+          <span style="font-family: 'Lilita One', system-ui, sans-serif; font-weight: 400; font-size: 24px; letter-spacing: 0.4px;">Mes badges · {{badgeCount}} / {{badgeTotal}}</span>
+          <span style="font-size: 14px; font-weight: 700; color: #2F6446;">{{badgesToggleLabel}}</span>
+        </button>
+        <sc-if value="{{badgesOpen}}" hint-placeholder-val="{{false}}">
+          <p style="margin: 12px 0 10px; font-size: 15px; color: #364153;">On les gagne en cochant des animaux et en jouant au quiz.</p>
+        <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(155px, 1fr)); gap: 10px;">
+          <sc-for list="{{badges}}" as="b" hint-placeholder-count="8">
+            <div style="{{b.style}}">
+              <svg width="44" height="44" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 14 7 22l5-3 5 3-1.5-8" fill="{{b.ribbon}}" stroke="#111C1C" stroke-width="1.2" stroke-linejoin="round"></path><circle cx="12" cy="9" r="6.5" fill="{{b.medal}}" stroke="#111C1C" stroke-width="1.2"></circle><path d="M12 5.6l1 2.1 2.3.3-1.7 1.6.4 2.3-2-1.1-2 1.1.4-2.3-1.7-1.6 2.3-.3z" fill="{{b.star}}"></path></svg>
+              <div>
+                <div style="font-weight: 700; font-size: 15px;">{{b.label}}</div>
+                <div style="font-size: 13px; opacity: 0.85;">{{b.desc}}</div>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+        </sc-if>
       </section>
     </main>
   </sc-if>
@@ -3456,7 +3499,7 @@ var CONFETTI = [];
   }
 })();
 
-// Quiz infini : génère des questions à partir de FICHES, STATS et INDIVIDUS.
+// Quiz : génère des questions à partir de FICHES, STATS et INDIVIDUS.
 // Question : { cat, q, options[], answers[] (indices corrects), multi, e, img, pos, ficheId, sel[], done }
 function rnd(n) { return Math.floor(Math.random() * n); }
 function pick(arr) { return arr[rnd(arr.length)]; }
@@ -3547,6 +3590,7 @@ function multi(cat, q, corrects, wrongs, e, imgId) {
 }
 function scaledRange(r, f) { return [round2(r[0] * f), round2(r[1] * f)]; }
 
+var FOCUS = ""; // espèce imposée pendant la génération d'un quiz par espèce
 var GEN_ESPECES = [
   function heavier() {
     var cls = pick(["Mammifère", "Oiseau", "Race domestique"]);
@@ -3565,7 +3609,7 @@ var GEN_ESPECES = [
       ids.map(function (i) { return spName(i) + " : " + fmtYears(STATS[i].lifeWild); }).join(" · "), null);
   },
   function weightOf() {
-    var id = pick(statIds()), r = STATS[id].weight;
+    var id = FOCUS || pick(statIds()), r = STATS[id].weight;
     var factors = shuffle([0.45, 0.6, 1.6, 2]);
     var wrongs = [];
     for (var i = 0; i < factors.length && wrongs.length < 3; i++) {
@@ -3577,7 +3621,7 @@ var GEN_ESPECES = [
       The(id) + " pèse " + fmtWeight(r) + (STATS[id].weightNote ? " (" + STATS[id].weightNote + ")" : "") + ".", id);
   },
   function captive() {
-    var id = pick(statIds()), n = STATS[id].lifeCaptive[1];
+    var id = FOCUS || pick(statIds()), n = STATS[id].lifeCaptive[1];
     var vals = uniq(shuffle([0.5, 0.7, 1.4, 1.8]).map(function (f) { return Math.max(2, Math.round(n * f)); }).filter(function (v) { return Math.abs(v - n) >= 2; })).slice(0, 3);
     if (vals.length < 3) return null;
     var f = function (v) { return "Jusqu'à ≈ " + v + " ans"; };
@@ -3586,7 +3630,8 @@ var GEN_ESPECES = [
       The(id) + " vit " + fmtYears(STATS[id].lifeCaptive) + " " + where + (isDomestic(id) ? "." : ", contre " + fmtYears(STATS[id].lifeWild) + " dans la nature."), id);
   },
   function wildVsCaptive() {
-    var id = pick(wildIds()), s = STATS[id];
+    var id = FOCUS || pick(wildIds()), s = STATS[id];
+    if (isDomestic(id)) return null;
     if (s.lifeCaptive[1] <= s.lifeWild[1]) return null;
     var gapPct = Math.round((mid(s.lifeCaptive) / mid(s.lifeWild) - 1) * 100);
     var ratio = mid(s.lifeCaptive) / mid(s.lifeWild);
@@ -3596,19 +3641,19 @@ var GEN_ESPECES = [
       "Dans la nature : " + fmtYears(s.lifeWild) + ". En captivité : " + fmtYears(s.lifeCaptive) + " (soins, nourriture régulière, pas de prédateurs).", id);
   },
   function diet() {
-    var id = pick(statIds()), d = STATS[id].diet;
+    var id = FOCUS || pick(statIds()), d = STATS[id].diet;
     var all = Object.keys(DIET_KID);
     var conflicts = { "Carnivore": ["Charognard", "Piscivore", "Insectivore", "Omnivore"], "Charognard": ["Carnivore"], "Piscivore": ["Carnivore"], "Omnivore": ["Carnivore", "Insectivore", "Granivore"], "Insectivore": ["Carnivore", "Omnivore"], "Herbivore": ["Granivore"], "Granivore": ["Herbivore", "Omnivore"] };
     var wrong = shuffle(all.filter(function (x) { return x !== d && (conflicts[d] || []).indexOf(x) < 0; })).slice(0, 3).map(function (x) { return DIET_KID[x]; });
     return single("Espèces · régime", "Que mange " + the(id) + " ?", DIET_KID[d], wrong, The(id) + " est " + d.toLowerCase() + ".", id);
   },
   function activity() {
-    var id = pick(statIds()), act = STATS[id].activity;
+    var id = FOCUS || pick(statIds()), act = STATS[id].activity;
     var map = { "Diurne": "Surtout le jour", "Nocturne": "Surtout la nuit", "Crépusculaire": "À l'aube et au crépuscule", "Jour et nuit": "Aussi bien le jour que la nuit" };
     var clash = { "Nocturne": ["Crépusculaire", "Jour et nuit"], "Crépusculaire": ["Nocturne", "Jour et nuit"], "Diurne": [], "Jour et nuit": ["Nocturne", "Crépusculaire", "Diurne"] };
     var wrong = Object.keys(map).filter(function (k) { return k !== act && (clash[act] || []).indexOf(k) < 0; }).map(function (k) { return map[k]; });
     if (wrong.length < 1) return null;
-    return single("Espèces · mode de vie", "Quand " + the(id) + " est-" + pron(id) + " le plus actif" + (isFem(id) ? "ve" : "") + " ?", map[act], wrong, The(id) + " est " + act.toLowerCase() + ".", id);
+    return single("Espèces · mode de vie", "Quand " + the(id) + " est-" + pron(id) + (isFem(id) ? " la plus active" : " le plus actif") + " ?", map[act], wrong, The(id) + " est " + act.toLowerCase() + ".", id);
   },
   function ficheQuiz() {
     var id = pick(Object.keys(FICHES)), qq = pick(FICHES[id].quiz);
@@ -3642,6 +3687,7 @@ var GEN_ESPECES = [
 ];
 
 function namedIndiv() { return INDIVIDUS.filter(function (i) { return !i.group; }); }
+function focusIndiv() { return namedIndiv().filter(function (i) { return !FOCUS || i.species === FOCUS; }); }
 var ORIGINS = ["Né au parc", "Centre de soins de La Garenne", "Wildnispark Zurich", "Tierpark Neumünster (Allemagne)", "Un parc en Espagne", "Autriche", "Parc de Sainte-Croix"];
 
 var GEN_INDIV = [
@@ -3660,13 +3706,15 @@ var GEN_INDIV = [
       "C'est " + ind.name + " (" + lc(spName(ind.species)) + ").", ind.species);
   },
   function origin() {
-    var ind = pick(namedIndiv().filter(function (i) { return i.origin; }));
+    var ind = pick(focusIndiv().filter(function (i) { return i.origin; }));
+    if (!ind) return null;
     var wrong = shuffle(ORIGINS.filter(function (o) { return o !== ind.origin; })).slice(0, 3);
     return single("Pensionnaires · origine", "D'où vient " + ind.name + " (" + lc(spName(ind.species)) + ") ?", ind.origin, wrong,
       ind.name + " : " + lc(ind.origin) + (ind.bornText ? ", " + ind.bornText : "") + ".", ind.species);
   },
   function year() {
-    var ind = pick(namedIndiv().filter(function (i) { return i.born; }));
+    var ind = pick(focusIndiv().filter(function (i) { return i.born; }));
+    if (!ind) return null;
     var deltas = shuffle([-3, -2, -1, 1, 2, 3]).slice(0, 3);
     return single("Pensionnaires · âge", "En quelle année est " + (ind.sex === "f" ? "née " : "né ") + ind.name + " (" + lc(spName(ind.species)) + ") ?", String(ind.born),
       deltas.map(function (d) { return String(ind.born + d); }), ind.name + " est " + ind.bornText + ".", ind.species);
@@ -3752,13 +3800,38 @@ var GEN_PETITS = [
   }
 ];
 
-function makeQuestion(mode) {
-  var gens = mode === "indiv" ? GEN_INDIV : mode === "especes" ? GEN_ESPECES : mode === "petits" ? GEN_PETITS : GEN_INDIV.concat(GEN_ESPECES);
-  for (var t = 0; t < 30; t++) {
-    var q = pick(gens)();
-    if (q && q.options.length >= 2 && q.answers.every(function (a) { return a >= 0; }) && uniq(q.options).length === q.options.length) return q;
+var QUIZ_LEN = 10;
+var QUIZ_TOPICS = [
+  { key: "poids", label: "Le poids", rx: /poids/i },
+  { key: "longevite", label: "La longévité", rx: /longévité/i },
+  { key: "vie", label: "Régime et mode de vie", rx: /régime|mode de vie/i },
+  { key: "indiv", label: "Nos pensionnaires", rx: /^Pensionnaires/ },
+  { key: "fiches", label: "Le savais-tu ?", rx: /^Fiche/ }
+];
+function quizGen(name) { return GEN_ESPECES.concat(GEN_INDIV).filter(function (g) { return g.name === name; })[0]; }
+// Un quiz = une liste finie de questions toutes différentes. kind : "global", "petits", "topic" (arg = clé du sujet) ou "species" (arg = id).
+function makeQuiz(kind, arg) {
+  var list = [], seen = {};
+  var push = function (q, byText) {
+    if (!q || q.options.length < 2 || !q.answers.every(function (a) { return a >= 0; }) || uniq(q.options).length !== q.options.length) return;
+    var k = byText ? q.q : q.q + "|" + q.options.slice().sort().join("|");
+    if (!seen[k]) { seen[k] = 1; list.push(q); }
+  };
+  if (kind === "species") {
+    FICHES[arg].quiz.forEach(function (qq) { push(single("Fiche · " + spName(arg), qq.q, qq.o[qq.a], qq.o.filter(function (o, i) { return i !== qq.a; }), qq.e, arg), true); });
+    FOCUS = arg;
+    if (STATS[arg]) ["weightOf", "captive", "wildVsCaptive", "diet", "activity"].forEach(function (n) { for (var t = 0; t < 4; t++) { var q = quizGen(n)(); if (q) { push(q, true); break; } } });
+    for (var t = 0; t < 12; t++) { push(quizGen("origin")(), true); push(quizGen("year")(), true); }
+    FOCUS = "";
+    return shuffle(list).slice(0, QUIZ_LEN);
   }
-  return GEN_ESPECES[7]();
+  var gens = kind === "petits" ? GEN_PETITS : GEN_INDIV.concat(GEN_ESPECES);
+  var topic = kind === "topic" ? QUIZ_TOPICS.filter(function (t) { return t.key === arg; })[0] : null;
+  for (var n = 0; n < 800 && list.length < QUIZ_LEN; n++) {
+    var q2 = pick(gens)();
+    if (q2 && (!topic || topic.rx.test(q2.cat))) push(q2);
+  }
+  return list;
 }
 
 
@@ -3913,7 +3986,7 @@ class Component extends DCLogic {
     space = this.spaceOf(r.view, r.nat ? "nat" : space);
     var d0 = revDeck("all", "");
     this.state = { space: space, revTheme: "all", revSp: "", revDeck: d0.deck, revPool: d0.pool, revPos: 0, revFlip: false, revKnown: 0, revCount: d0.deck.length, view: r.view, seen: saved.seen || [], qGoodAll: saved.goodAll || 0, qNewBadge: "", sector: "all", spot: 24, answers: {}, funIdx: Math.floor(Math.random() * FUN_LIST.length),
-      traceCat: "all", traceAns: {}, statSort: "name", qMode: "petits", qq: makeQuestion("petits"), qGood: 0, qTotal: 0, qStreak: 0, qBest: saved.best || 0 };
+      traceCat: "all", traceAns: {}, statSort: "name", carnetZone: "all", badgesOpen: false, qPhase: "setup", qList: [], qI: 0, qLabel: "", qKind: "global", qArg: "", qq: null, qGood: 0, qTotal: 0, qStreak: 0, qBest: saved.best || 0 };
   }
   // Adresses : #lynx (fiche), #pensionnaires, #chiffres, #quiz, #plan ; ?mode=nat pour le mode naturaliste.
   readRoute() {
@@ -3936,6 +4009,11 @@ class Component extends DCLogic {
   startRev(theme, sp) {
     var d = revDeck(theme, sp);
     this.setState({ revTheme: theme, revSp: sp, revDeck: d.deck, revPool: d.pool, revPos: 0, revFlip: false, revKnown: 0, revCount: d.deck.length });
+  }
+  startQuiz(kind, arg, label) {
+    var list = makeQuiz(kind, arg);
+    this.setState({ qPhase: "play", qList: list, qI: 0, qLabel: label, qKind: kind, qArg: arg, qq: list[0], qGood: 0, qTotal: 0, qNewBadge: "" });
+    try { window.scrollTo(0, 0); } catch (e) {}
   }
   save(patch) {
     this.setState(patch);
@@ -4222,8 +4300,8 @@ class Component extends DCLogic {
       return { label: d.label, active: st.statSort === d.key, style: chip(st.statSort === d.key), pick: function () { self.setState({ statSort: d.key }); } };
     });
 
-    // ----- quiz infini -----
-    var qq = st.qq;
+    // ----- quiz : choix du quiz, série finie, résultat -----
+    var qq = st.qq || { cat: "", q: "", e: "", img: "", pos: "", options: [], answers: [], sel: [], multi: false, done: false };
     var qAnswered = qq.done;
     var sameSet = function (a, b) { return a.length === b.length && a.every(function (x) { return b.indexOf(x) >= 0; }); };
     var qOk = qAnswered && sameSet(qq.sel, qq.answers);
@@ -4244,12 +4322,12 @@ class Component extends DCLogic {
         qStreak: streak, qBest: best, qGoodAll: goodAll, qNewBadge: fresh.length ? fresh[fresh.length - 1] : ""
       });
     };
-    var qModes = [{ key: "petits", label: "Petits explorateurs" }, { key: "all", label: "Tout" }, { key: "indiv", label: "Nos pensionnaires" }, { key: "especes", label: "Les espèces" }].map(function (m) {
-      return {
-        label: m.label, active: st.qMode === m.key, style: chip(st.qMode === m.key),
-        pick: function () { if (st.qMode !== m.key) self.setState({ qMode: m.key, qq: makeQuestion(m.key) }); }
-      };
+    var qLast = st.qI >= st.qList.length - 1;
+    var qSpecies = ANIMALS.filter(function (a) { return FICHES[a.id]; }).map(function (a) {
+      return { label: a.name, pick: function () { self.startQuiz("species", a.id, a.name); } };
     });
+    var qTopics = QUIZ_TOPICS.map(function (t) { return { label: t.label, pick: function () { self.startQuiz("topic", t.key, t.label); } }; });
+    var qPct = st.qList.length ? st.qGood / st.qList.length : 0;
     var qFicheId = qq.ficheId && FICHES[qq.ficheId] ? qq.ficheId : null;
     var qz = {
       cat: qq.cat, q: qq.q, e: qq.e, img: qq.img, pos: qq.pos, hasImg: !!qq.img, answered: qAnswered, multi: qq.multi,
@@ -4261,11 +4339,24 @@ class Component extends DCLogic {
       validate: function () { commit(self.state.qq.sel); },
       good: st.qGood, total: st.qTotal, streak: st.qStreak, best: st.qBest,
       hasFiche: qAnswered && !!qFicheId, open: function () { if (qFicheId) self.go(qFicheId); },
-      nextLabel: qAnswered ? "Question suivante →" : "Passer",
+      nextLabel: qAnswered ? (qLast ? "Voir mon résultat →" : "Question suivante →") : "Passer",
+      setup: st.qPhase === "setup", playing: st.qPhase === "play", ended: st.qPhase === "end",
+      label: st.qLabel, pos: Math.min(st.qI + 1, st.qList.length), len: st.qList.length, species: qSpecies, topics: qTopics,
+      startGlobal: function () { self.startQuiz("global", "", "Quiz global"); },
+      startPetits: function () { self.startQuiz("petits", "", "Petits explorateurs"); },
+      quit: function () { self.setState({ qPhase: "setup", qNewBadge: "" }); },
+      replay: function () { self.startQuiz(st.qKind, st.qArg, st.qLabel); },
+      endTitle: qPct === 1 ? "Sans faute !" : qPct >= 0.7 ? "Bien joué !" : qPct >= 0.4 ? "Pas mal !" : "On retente ?",
+      endText: st.qGood + " bonne" + (st.qGood > 1 ? "s" : "") + " réponse" + (st.qGood > 1 ? "s" : "") + " sur " + st.qList.length + " au quiz « " + st.qLabel + " ».",
+      endParty: qPct >= 0.7,
       nextStyle: qAnswered
         ? "background: #111C1C; color: #FFFFFF; border: 2px solid #111C1C; border-radius: 999px; padding: 10px 20px; min-height: 44px; font-size: 15px; font-weight: 700;"
         : "background: transparent; color: #364153; border: 2px solid #D9D3C3; border-radius: 999px; padding: 10px 18px; min-height: 44px; font-size: 15px; font-weight: 600;",
-      next: function () { self.setState({ qq: makeQuestion(self.state.qMode), qNewBadge: "" }); },
+      next: function () {
+        var i = self.state.qI + 1, list = self.state.qList;
+        if (i >= list.length) self.setState({ qPhase: "end" });
+        else self.setState({ qI: i, qq: list[i], qNewBadge: "" });
+      },
       options: qq.options.map(function (label, oi) {
         var base = "text-align: left; border-radius: 16px; padding: 12px 16px; min-height: 48px; font-size: 16px; font-weight: 600; ";
         var isSel = qq.sel.indexOf(oi) >= 0, isRight = qq.answers.indexOf(oi) >= 0;
@@ -4309,7 +4400,13 @@ class Component extends DCLogic {
         (b.ok ? "background: #FFFFFF; color: #111C1C; border: 2px solid #111C1C; box-shadow: 3px 3px 0 #E8A33D;" : "background: #FFFFFF; color: #8A929E; border: 2px dashed #D9D3C3;") };
     });
     var route = ANIMALS.slice().sort(function (x, y) { return (SPOT_OF[x.name] || 99) - (SPOT_OF[y.name] || 99); });
-    var stamps = route.map(function (a) {
+    var carnetZones = SECTORS.map(function (z) {
+      var l = ANIMALS.filter(function (a) { return z.key === "all" || a.sector === z.key; });
+      var on = st.carnetZone === z.key;
+      return { label: z.label, count: l.filter(function (a) { return st.seen.indexOf(a.id) >= 0; }).length + "/" + l.length, pressed: on ? "true" : "false", style: chip(on),
+        pick: function () { self.setState({ carnetZone: z.key }); } };
+    });
+    var stamps = route.filter(function (a) { return st.carnetZone === "all" || a.sector === st.carnetZone; }).map(function (a) {
       var on = st.seen.indexOf(a.id) >= 0;
       var n = SPOT_OF[a.name];
       return {
@@ -4467,6 +4564,8 @@ class Component extends DCLogic {
       traceCats: traceCats, traceCards: traceCards,
       traceScore: (function () { var n = TRACES.filter(function (t) { return st.traceAns[t.id] === t.animal; }).length, d = Object.keys(st.traceAns).length; return d ? n + " bonne" + (n > 1 ? "s" : "") + " réponse" + (n > 1 ? "s" : "") + " sur " + d + " · " + TRACES.length + " indices à découvrir" : TRACES.length + " indices à découvrir : à toi de jouer !"; })(), isTraces: st.view === "traces", navTraces: st.view === "traces" ? "page" : "false", navTracesStyle: navBtn(st.view === "traces"),
       goTraces: function () { self.go("traces"); },
+      carnetZones: carnetZones, badgesOpen: !!st.badgesOpen, badgesOpenAttr: st.badgesOpen ? "true" : "false", badgesToggleLabel: st.badgesOpen ? "Replier ▲" : "Voir ▼",
+      toggleBadges: function () { self.setState({ badgesOpen: !self.state.badgesOpen }); },
       tabs: tabs, hasToast: !!st.toast, toast: st.toast || "", confetti: CONFETTI,
       seenCount: seenCount, seenPct: seenPct, seenBar: "height: 100%; background: #E8A33D; border-radius: 999px; width: " + seenPct + "%;",
       badges: badges, badgeCount: badgeDefs.filter(function (b) { return b.ok; }).length, badgeTotal: badgeDefs.length, stamps: stamps,
@@ -4474,7 +4573,7 @@ class Component extends DCLogic {
       isCarnet: st.view === "carnet", navCarnet: st.view === "carnet" ? "page" : "false", navCarnetStyle: navBtn(st.view === "carnet"),
       goCarnet: function () { self.go("carnet"); },
       goAnimals: function () { self.go("home", "animaux"); },
-      indivs: indivs, statRows: statRows, sorts: sorts, qModes: qModes, qz: qz,
+      indivs: indivs, statRows: statRows, sorts: sorts, qz: qz,
       isIndiv: st.view === "indiv", isStats: st.view === "stats", isQuiz: st.view === "quiz",
       navIndiv: st.view === "indiv" ? "page" : "false", navStats: st.view === "stats" ? "page" : "false", navQuiz: st.view === "quiz" ? "page" : "false",
       navIndivStyle: navBtn(st.view === "indiv"), navStatsStyle: navBtn(st.view === "stats"), navQuizStyle: navBtn(st.view === "quiz"),
