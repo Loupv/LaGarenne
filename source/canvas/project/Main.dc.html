@@ -22,11 +22,16 @@ button:focus-visible{outline:3px solid #E8A33D;outline-offset:2px}
 @media (prefers-reduced-motion: reduce){.lg-pop,.lg-confetti span{animation:none !important}}
 details summary{cursor:pointer}
 .lg-tabbar{display:none}
+.lg-space-img{aspect-ratio:16/9}
 @media (max-width: 760px){
   .lg-tabbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:50;background:#111C1C;border-top:1px solid #3A4A4A;padding:6px 6px calc(6px + env(safe-area-inset-bottom));gap:4px}
   .lg-topnav{display:none !important}
   .lg-page{padding-bottom:84px}
   .lg-hide-mobile{display:none !important}
+  .lg-space-img{aspect-ratio:16/6}
+  .lg-start{padding-top:20px !important}
+  .lg-start h1{font-size:34px !important}
+  .lg-start-intro{margin-bottom:16px !important;font-size:16px !important}
 }
 @keyframes lg-toast{0%{transform:translate(-50%,30px);opacity:0}12%{transform:translate(-50%,0);opacity:1}85%{opacity:1}100%{opacity:0}}
 </style>
@@ -36,22 +41,206 @@ details summary{cursor:pointer}
   <!-- Barre du haut -->
   <header style="background: #111C1C; color: #FFFFFF;">
     <div style="max-width: 1200px; margin: 0 auto; padding: 14px 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;">
-      <button onClick="{{goHome}}" style="background: none; border: 0; color: #FFFFFF; padding: 0; display: flex; align-items: center; gap: 10px; min-height: 44px;" aria-label="Retour au catalogue">
+      <button onClick="{{goStart}}" style="background: none; border: 0; color: #FFFFFF; padding: 0; display: flex; align-items: center; gap: 10px; min-height: 44px;" aria-label="Retour au choix de l'espace">
         <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="16" fill="#3F7D58"></circle><path d="M10 22c2-6 5-9 7-9s5 3 7 9" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"></path><circle cx="13" cy="12" r="2" fill="#FFFFFF"></circle><circle cx="21" cy="12" r="2" fill="#FFFFFF"></circle></svg>
         <span style="font-family: 'Lilita One', system-ui, sans-serif; font-size: 24px; letter-spacing: 0.5px;">La Garenne</span>
-        <span style="font-size: 13px; color: #B9D3C2; border-left: 1px solid #3A4A4A; padding-left: 10px;">Carnet de faune</span>
+        <span style="font-size: 13px; color: #B9D3C2; border-left: 1px solid #3A4A4A; padding-left: 10px;">{{spaceLabel}}</span>
       </button>
       <nav aria-label="Sections" class="lg-nav lg-topnav" style="display: flex; gap: 4px; flex-wrap: nowrap; overflow-x: auto; max-width: 100%; -webkit-overflow-scrolling: touch;">
-        <button onClick="{{goHome}}" aria-current="{{navHome}}" style="{{navHomeStyle}}">Les animaux</button>
-        <button onClick="{{goMap}}" aria-current="{{navMap}}" style="{{navMapStyle}}">Plan du parc</button>
-        <button onClick="{{goIndiv}}" aria-current="{{navIndiv}}" style="{{navIndivStyle}}">Pensionnaires</button>
-        <button onClick="{{goStats}}" aria-current="{{navStats}}" style="{{navStatsStyle}}">Espèces en chiffres</button>
-        <button onClick="{{goQuiz}}" aria-current="{{navQuiz}}" style="{{navQuizStyle}}">Quiz</button>
-        <button onClick="{{goTraces}}" aria-current="{{navTraces}}" style="{{navTracesStyle}}">Traces</button>
-        <button onClick="{{goCarnet}}" aria-current="{{navCarnet}}" style="{{navCarnetStyle}}">Mon carnet · {{seenCount}}/{{totalCount}}</button>
+        <sc-for list="{{navItems}}" as="n" hint-placeholder-count="6">
+          <button onClick="{{n.go}}" aria-current="{{n.current}}" style="{{n.style}}">{{n.label}}</button>
+        </sc-for>
       </nav>
     </div>
   </header>
+
+  <!-- ===================== CHOIX DE L'ESPACE ===================== -->
+  <sc-if value="{{isStart}}" hint-placeholder-val="{{false}}">
+    <main class="lg-start" style="max-width: 1100px; margin: 0 auto; padding: 36px 20px 64px;">
+      <h1 style="margin: 0; font-family: 'Lilita One', system-ui, sans-serif; font-weight: 400; font-size: 48px; line-height: 1.05; letter-spacing: 0.8px; color: #111C1C;">Bienvenue à La Garenne</h1>
+      <p class="lg-start-intro" style="margin: 10px 0 28px; font-size: 18px; color: #364153; max-width: 640px;">Deux façons d'utiliser ce carnet. Tu pourras changer à tout moment en touchant le logo.</p>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px;">
+        <sc-for list="{{spaces}}" as="sp" hint-placeholder-count="2">
+          <button onClick="{{sp.go}}" style="text-align: left; padding: 0; background: #FFFFFF; color: #111C1C; border: 2px solid #111C1C; border-radius: 28px; overflow: hidden; display: flex; flex-direction: column; box-shadow: {{sp.shadow}};">
+            <img class="lg-space-img" src="{{sp.img}}" alt="" style="width: 100%; object-fit: cover; object-position: {{sp.pos}}; display: block; border-bottom: 2px solid #111C1C;">
+            <span style="display: flex; flex-direction: column; gap: 8px; padding: 16px 20px 20px;">
+              <span style="font-size: 13px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: #2F6446;">{{sp.kicker}}</span>
+              <span style="font-family: 'Lilita One', system-ui, sans-serif; font-weight: 400; font-size: 34px; line-height: 1.1; letter-spacing: 0.5px;">{{sp.title}}</span>
+              <span style="font-size: 16px; line-height: 1.5; color: #364153;">{{sp.text}}</span>
+              <span class="lg-hide-mobile" style="display: flex; flex-wrap: wrap; gap: 6px;">
+                <sc-for list="{{sp.tags}}" as="tg" hint-placeholder-count="4"><span style="background: #F1EEE4; border-radius: 999px; padding: 4px 12px; font-size: 13px; font-weight: 600;">{{tg}}</span></sc-for>
+              </span>
+              <span style="{{sp.cta}}">{{sp.ctaLabel}} →</span>
+            </span>
+          </button>
+        </sc-for>
+      </div>
+    </main>
+  </sc-if>
+
+  <!-- ===================== ESPACE NATURALISTE ===================== -->
+  <sc-if value="{{isNatHub}}" hint-placeholder-val="{{false}}">
+    <section style="background: #111C1C; color: #FFFFFF;">
+      <div style="max-width: 1200px; margin: 0 auto; padding: 40px 20px 36px;">
+        <p style="margin: 0; font-size: 13px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: #9FCCB0;">Espace naturaliste</p>
+        <h1 style="margin: 6px 0 0; font-family: 'Lilita One', system-ui, sans-serif; font-weight: 400; font-size: 48px; line-height: 1.05; letter-spacing: 0.8px;">Apprendre et s'entraîner</h1>
+        <p style="margin: 12px 0 0; font-size: 18px; max-width: 700px; color: #DCE6E1;">Tout ce qu'il faut savoir sur le parc et sur chaque espèce, en version complète, avec des cartes de révision pour se tester avant d'accueillir le public.</p>
+      </div>
+    </section>
+    <main style="max-width: 1200px; margin: 0 auto; padding: 28px 20px 64px; display: flex; flex-direction: column; gap: 32px;">
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px;">
+        <sc-for list="{{natTiles}}" as="t" hint-placeholder-count="4">
+          <button onClick="{{t.go}}" style="text-align: left; background: #FFFFFF; color: #111C1C; border: 2px solid #111C1C; border-radius: 24px; padding: 20px 22px; display: flex; flex-direction: column; gap: 6px; box-shadow: 4px 4px 0 #3F7D58;">
+            <span style="font-family: 'Lilita One', system-ui, sans-serif; font-weight: 400; font-size: 24px; letter-spacing: 0.4px;">{{t.title}}</span>
+            <span style="font-size: 15px; color: #364153;">{{t.text}}</span>
+            <span style="margin-top: 6px; font-size: 14px; font-weight: 700; color: #2F6446;">{{t.cta}} →</span>
+          </button>
+        </sc-for>
+      </div>
+      <section>
+        <h2 style="margin: 0 0 6px; font-family: 'Lilita One', system-ui, sans-serif; font-weight: 400; font-size: 32px; letter-spacing: 0.6px; color: #202020;">Les espèces à connaître</h2>
+        <p style="margin: 0 0 16px; font-size: 15px; color: #5B6472;">La fiche complète réunit l'essentiel pour le public, l'écologie, la reproduction, le statut et les indices de présence.</p>
+        <sc-for list="{{natGroups}}" as="g" hint-placeholder-count="4">
+          <h3 style="margin: 22px 0 10px; font-size: 14px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: #2F6446;">{{g.label}} · {{g.count}}</h3>
+          <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 10px;">
+            <sc-for list="{{g.items}}" as="a" hint-placeholder-count="6">
+              <div style="background: #FFFFFF; border: 1px solid #E3DFD3; border-radius: 18px; padding: 10px 12px; display: flex; gap: 12px; align-items: center;">
+                <img src="{{a.img}}" alt="" loading="lazy" style="width: 56px; height: 56px; border-radius: 14px; object-fit: cover; object-position: {{a.pos}}; flex: none;">
+                <div style="flex: 1; min-width: 0;">
+                  <div style="font-weight: 700; color: #111C1C;">{{a.name}}</div>
+                  <div style="font-size: 13px; font-style: italic; color: #5B6472; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{a.latin}}</div>
+                  <div style="font-size: 13px; color: #364153;">{{a.status}}</div>
+                </div>
+                <div style="display: flex; flex-direction: column; gap: 6px; flex: none;">
+                  <button onClick="{{a.open}}" style="background: #111C1C; color: #FFFFFF; border: 0; border-radius: 999px; padding: 6px 14px; min-height: 36px; font-size: 13px; font-weight: 700;">Fiche</button>
+                  <button onClick="{{a.revise}}" style="background: #FFFFFF; color: #111C1C; border: 2px solid #111C1C; border-radius: 999px; padding: 4px 12px; min-height: 36px; font-size: 13px; font-weight: 700;">Réviser</button>
+                </div>
+              </div>
+            </sc-for>
+          </div>
+        </sc-for>
+      </section>
+    </main>
+  </sc-if>
+
+  <!-- ===================== LE PARC À CONNAÎTRE ===================== -->
+  <sc-if value="{{isParc}}" hint-placeholder-val="{{false}}">
+    <section style="background: #111C1C; color: #FFFFFF;">
+      <div style="max-width: 1200px; margin: 0 auto; padding: 40px 20px 36px;">
+        <p style="margin: 0; font-size: 13px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: #9FCCB0;">Espace naturaliste</p>
+        <h1 style="margin: 6px 0 0; font-family: 'Lilita One', system-ui, sans-serif; font-weight: 400; font-size: 48px; line-height: 1.05; letter-spacing: 0.8px;">Le parc à connaître</h1>
+        <p style="margin: 12px 0 0; font-size: 18px; max-width: 700px; color: #DCE6E1;">Les secteurs, les espèces qu'on y trouve, les pensionnaires et leurs origines, les programmes auxquels le parc participe.</p>
+      </div>
+    </section>
+    <main style="max-width: 1200px; margin: 0 auto; padding: 28px 20px 64px; display: flex; flex-direction: column; gap: 32px;">
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px;">
+        <sc-for list="{{parcNumbers}}" as="n" hint-placeholder-count="6">
+          <div style="background: #FFFFFF; border: 1px solid #E3DFD3; border-radius: 20px; padding: 14px 18px;">
+            <div style="font-family: 'Lilita One', system-ui, sans-serif; font-weight: 400; font-size: 36px; line-height: 1; color: #111C1C;">{{n.v}}</div>
+            <div style="font-size: 14px; color: #364153;">{{n.k}}</div>
+          </div>
+        </sc-for>
+      </div>
+      <section>
+        <h2 style="margin: 0 0 14px; font-family: 'Lilita One', system-ui, sans-serif; font-weight: 400; font-size: 30px; letter-spacing: 0.6px; color: #202020;">Secteur par secteur</h2>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px;">
+          <sc-for list="{{parcSectors}}" as="z" hint-placeholder-count="4">
+            <div style="background: #FFFFFF; border: 2px solid #111C1C; border-radius: 24px; padding: 18px 20px;">
+              <h3 style="margin: 0; font-family: 'Lilita One', system-ui, sans-serif; font-weight: 400; font-size: 22px; letter-spacing: 0.4px; color: #111C1C;">{{z.label}}</h3>
+              <p style="margin: 2px 0 10px; font-size: 14px; color: #5B6472;">{{z.count}} espèces</p>
+              <div style="display: flex; flex-wrap: wrap; gap: 6px;">
+                <sc-for list="{{z.items}}" as="a" hint-placeholder-count="6">
+                  <button onClick="{{a.open}}" style="background: #F1EEE4; color: #111C1C; border: 0; border-radius: 999px; padding: 6px 12px; min-height: 36px; font-size: 14px; font-weight: 600;">{{a.label}}</button>
+                </sc-for>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+      </section>
+      <section>
+        <h2 style="margin: 0 0 14px; font-family: 'Lilita One', system-ui, sans-serif; font-weight: 400; font-size: 30px; letter-spacing: 0.6px; color: #202020;">Les programmes à savoir expliquer</h2>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px;">
+          <sc-for list="{{parcPrograms}}" as="g" hint-placeholder-count="3">
+            <div style="background: #3F7D58; color: #FFFFFF; border-radius: 24px; padding: 18px 20px;">
+              <h3 style="margin: 0 0 6px; font-family: 'Lilita One', system-ui, sans-serif; font-weight: 400; font-size: 22px; letter-spacing: 0.4px;">{{g.t}}</h3>
+              <p style="margin: 0; font-size: 15px; line-height: 1.5; color: #EAF4EE;">{{g.d}}</p>
+              <button onClick="{{g.open}}" style="margin-top: 12px; background: #FFFFFF; color: #111C1C; border: 0; border-radius: 999px; padding: 8px 14px; min-height: 40px; font-size: 14px; font-weight: 700;">{{g.cta}}</button>
+            </div>
+          </sc-for>
+        </div>
+      </section>
+      <section>
+        <h2 style="margin: 0 0 6px; font-family: 'Lilita One', system-ui, sans-serif; font-weight: 400; font-size: 30px; letter-spacing: 0.6px; color: #202020;">D'où viennent les pensionnaires ?</h2>
+        <p style="margin: 0 0 14px; font-size: 15px; color: #5B6472;">D'après les fiches des pensionnaires nommés ; l'origine n'est pas connue pour tous.</p>
+        <div style="display: flex; flex-direction: column; gap: 10px;">
+          <sc-for list="{{parcOrigins}}" as="o" hint-placeholder-count="5">
+            <div style="background: #FFFFFF; border: 1px solid #E3DFD3; border-radius: 18px; padding: 12px 16px;">
+              <div style="font-weight: 700; color: #111C1C;">{{o.label}} · {{o.count}}</div>
+              <div style="font-size: 14px; color: #364153;">{{o.names}}</div>
+            </div>
+          </sc-for>
+        </div>
+        <button onClick="{{goIndiv}}" style="margin-top: 14px; background: #111C1C; color: #FFFFFF; border: 0; border-radius: 999px; padding: 10px 18px; min-height: 44px; font-size: 15px; font-weight: 700;">Tous les pensionnaires →</button>
+      </section>
+    </main>
+  </sc-if>
+
+  <!-- ===================== RÉVISER ===================== -->
+  <sc-if value="{{isRev}}" hint-placeholder-val="{{false}}">
+    <section style="background: #111C1C; color: #FFFFFF;">
+      <div style="max-width: 900px; margin: 0 auto; padding: 40px 20px 32px;">
+        <p style="margin: 0; font-size: 13px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: #9FCCB0;">Espace naturaliste</p>
+        <h1 style="margin: 6px 0 0; font-family: 'Lilita One', system-ui, sans-serif; font-weight: 400; font-size: 48px; line-height: 1.05; letter-spacing: 0.8px;">Réviser</h1>
+        <p style="margin: 12px 0 0; font-size: 18px; color: #DCE6E1;">Lis la question, réponds dans ta tête ou à voix haute, puis retourne la carte. Les cartes à revoir reviennent en fin de série.</p>
+      </div>
+    </section>
+    <main style="max-width: 900px; margin: 0 auto; padding: 24px 20px 64px; display: flex; flex-direction: column; gap: 20px;">
+      <div style="display: flex; flex-wrap: wrap; gap: 8px;" role="group" aria-label="Thème">
+        <sc-for list="{{rev.themes}}" as="c" hint-placeholder-count="6">
+          <button onClick="{{c.pick}}" aria-pressed="{{c.pressed}}" style="{{c.style}}">{{c.label}}</button>
+        </sc-for>
+      </div>
+      <sc-if value="{{rev.hasSp}}" hint-placeholder-val="{{false}}">
+        <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center; background: #FDF1DC; border: 2px solid #E8A33D; border-radius: 18px; padding: 10px 14px;">
+          <span style="font-weight: 700; color: #111C1C;">Espèce : {{rev.spName}}</span>
+          <button onClick="{{rev.clearSp}}" style="background: #FFFFFF; color: #111C1C; border: 2px solid #111C1C; border-radius: 999px; padding: 4px 12px; min-height: 36px; font-size: 13px; font-weight: 700;">Toutes les espèces</button>
+        </div>
+      </sc-if>
+      <sc-if value="{{rev.playing}}" hint-placeholder-val="{{true}}">
+        <div>
+          <div style="display: flex; justify-content: space-between; font-size: 14px; font-weight: 700; color: #364153;"><span>Carte {{rev.n}} sur {{rev.total}}</span><span>{{rev.pool}} cartes dans ce thème</span></div>
+          <div style="height: 10px; background: #E3DFD3; border-radius: 999px; margin-top: 6px; overflow: hidden;"><div style="{{rev.bar}}"></div></div>
+        </div>
+        <article style="background: #FFFFFF; border: 2px solid #111C1C; border-radius: 28px; box-shadow: 6px 6px 0 #3F7D58; padding: 26px 26px 24px; display: flex; flex-direction: column; gap: 14px; min-height: 260px;">
+          <p style="margin: 0; font-size: 13px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: #2F6446;">{{rev.cat}}</p>
+          <h2 style="margin: 0; font-family: 'Lilita One', system-ui, sans-serif; font-weight: 400; font-size: 28px; line-height: 1.2; letter-spacing: 0.3px; color: #111C1C;">{{rev.q}}</h2>
+          <sc-if value="{{rev.front}}" hint-placeholder-val="{{true}}">
+            <button onClick="{{rev.flip}}" style="margin-top: auto; align-self: flex-start; background: #E8A33D; color: #111C1C; border: 2px solid #111C1C; border-radius: 999px; padding: 12px 22px; min-height: 48px; font-size: 16px; font-weight: 700;">Voir la réponse</button>
+          </sc-if>
+          <sc-if value="{{rev.back}}" hint-placeholder-val="{{false}}">
+            <p style="margin: 0; font-size: 17px; line-height: 1.55; color: #111C1C; background: #EAF4EE; border-radius: 18px; padding: 14px 16px;">{{rev.a}}</p>
+            <div style="margin-top: auto; display: flex; flex-wrap: wrap; gap: 10px;">
+              <button onClick="{{rev.known}}" style="background: #3F7D58; color: #FFFFFF; border: 2px solid #3F7D58; border-radius: 999px; padding: 12px 22px; min-height: 48px; font-size: 16px; font-weight: 700;">Je savais</button>
+              <button onClick="{{rev.again}}" style="background: #FFFFFF; color: #111C1C; border: 2px solid #111C1C; border-radius: 999px; padding: 12px 22px; min-height: 48px; font-size: 16px; font-weight: 700;">À revoir</button>
+              <sc-if value="{{rev.hasFiche}}" hint-placeholder-val="{{true}}">
+                <button onClick="{{rev.openFiche}}" style="background: none; color: #2F6446; border: 0; padding: 12px 8px; min-height: 48px; font-size: 15px; font-weight: 700; text-decoration: underline;">Ouvrir la fiche</button>
+              </sc-if>
+            </div>
+          </sc-if>
+        </article>
+      </sc-if>
+      <sc-if value="{{rev.done}}" hint-placeholder-val="{{false}}">
+        <article style="background: #3F7D58; color: #FFFFFF; border-radius: 28px; padding: 28px 26px;">
+          <h2 style="margin: 0; font-family: 'Lilita One', system-ui, sans-serif; font-weight: 400; font-size: 32px; letter-spacing: 0.5px;">Série terminée</h2>
+          <p style="margin: 10px 0 0; font-size: 18px; color: #EAF4EE;">{{rev.summary}}</p>
+          <button onClick="{{rev.restart}}" style="margin-top: 18px; background: #E8A33D; color: #111C1C; border: 2px solid #111C1C; border-radius: 999px; padding: 12px 22px; min-height: 48px; font-size: 16px; font-weight: 700;">Nouvelle série</button>
+        </article>
+      </sc-if>
+      <sc-if value="{{rev.empty}}" hint-placeholder-val="{{false}}">
+        <p style="margin: 0; font-size: 16px; color: #364153;">Aucune carte pour ce thème et cette espèce. Choisis un autre thème.</p>
+      </sc-if>
+    </main>
+  </sc-if>
 
   <!-- ===================== CATALOGUE ===================== -->
   <sc-if value="{{isHome}}" hint-placeholder-val="{{true}}">
@@ -437,7 +626,7 @@ details summary{cursor:pointer}
   <sc-if value="{{isFiche}}" hint-placeholder-val="{{false}}">
     <section style="background: #111C1C; color: #FFFFFF;">
       <div style="max-width: 1200px; margin: 0 auto; padding: 24px 20px 40px;">
-        <button onClick="{{goHome}}" style="background: none; border: 1px solid #3A4A4A; color: #FFFFFF; border-radius: 999px; padding: 8px 16px; min-height: 44px; font-size: 14px;">← Tous les animaux</button>
+        <button onClick="{{goBack}}" style="background: none; border: 1px solid #3A4A4A; color: #FFFFFF; border-radius: 999px; padding: 8px 16px; min-height: 44px; font-size: 14px;">← {{backLabel}}</button>
         <div style="display: flex; flex-wrap: wrap; gap: 32px; align-items: center; margin-top: 24px;">
           <div style="flex: 1 1 380px; min-width: 0;">
             <p style="margin: 0 0 6px; font-size: 14px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: #9FCCB0;">{{f.sector}}</p>
@@ -457,10 +646,15 @@ details summary{cursor:pointer}
             </div>
             </sc-if>
             <div style="margin-top: 16px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center;">
-              <button onClick="{{f.toggleSeen}}" aria-pressed="{{f.seen}}" style="{{f.seenStyle}}">{{f.seenLabel}}</button>
+              <sc-if value="{{isPublic}}" hint-placeholder-val="{{true}}">
+                <button onClick="{{f.toggleSeen}}" aria-pressed="{{f.seen}}" style="{{f.seenStyle}}">{{f.seenLabel}}</button>
+              </sc-if>
+              <sc-if value="{{isNat}}" hint-placeholder-val="{{false}}">
+                <button onClick="{{f.revise}}" style="background: #E8A33D; color: #111C1C; border: 2px solid #E8A33D; border-radius: 999px; padding: 10px 18px; min-height: 44px; font-size: 15px; font-weight: 700;">Réviser cette espèce</button>
+              </sc-if>
               <div role="group" aria-label="Niveau de lecture" style="display: flex; background: #1F2E2E; border-radius: 999px; padding: 4px; gap: 4px;">
-                <button onClick="{{setPublic}}" aria-pressed="{{isPublic}}" title="Textes courts, pour toute la famille" style="{{modePublicStyle}}">Je découvre</button>
-                <button onClick="{{setNat}}" aria-pressed="{{isNat}}" title="Écologie, reproduction, statut, systématique" style="{{modeNatStyle}}">J'approfondis</button>
+                <button onClick="{{setPublic}}" aria-pressed="{{isPublic}}" title="Textes courts, pour toute la famille" style="{{modePublicStyle}}">Version visiteur</button>
+                <button onClick="{{setNat}}" aria-pressed="{{isNat}}" title="Écologie, reproduction, statut, systématique" style="{{modeNatStyle}}">Version naturaliste</button>
               </div>
             </div>
           </div>
@@ -477,7 +671,9 @@ details summary{cursor:pointer}
           <button onClick="{{f.jumpFun}}" style="background: #E8A33D; color: #111C1C; border: 2px solid #111C1C; border-radius: 999px; padding: 8px 16px; min-height: 44px; font-size: 14px; font-weight: 700;">Fun facts</button>
         </sc-if>
         <button onClick="{{f.jumpMore}}" style="background: #FFFFFF; color: #111C1C; border: 2px solid #111C1C; border-radius: 999px; padding: 8px 16px; min-height: 44px; font-size: 14px; font-weight: 700;">{{f.moreLabel}}</button>
-        <button onClick="{{f.jumpQuiz}}" style="background: #3F7D58; color: #FFFFFF; border: 2px solid #3F7D58; border-radius: 999px; padding: 8px 16px; min-height: 44px; font-size: 14px; font-weight: 700;">Mini-quiz</button>
+        <sc-if value="{{isPublic}}" hint-placeholder-val="{{true}}">
+          <button onClick="{{f.jumpQuiz}}" style="background: #3F7D58; color: #FFFFFF; border: 2px solid #3F7D58; border-radius: 999px; padding: 8px 16px; min-height: 44px; font-size: 14px; font-weight: 700;">Mini-quiz</button>
+        </sc-if>
       </nav>
 
       <sc-if value="{{f.hasObserve}}" hint-placeholder-val="{{true}}">
@@ -588,6 +784,18 @@ details summary{cursor:pointer}
 
       <!-- NATURALISTE -->
       <sc-if value="{{isNat}}" hint-placeholder-val="{{false}}">
+        <section style="background: #FFFFFF; border: 2px solid #111C1C; border-radius: 24px; padding: 20px 22px;">
+          <h2 style="margin: 0 0 4px; font-family: 'Lilita One', system-ui, sans-serif; font-weight: 400; font-size: 24px; letter-spacing: 0.5px; color: #202020;">À savoir raconter au public</h2>
+          <p style="margin: 0 0 12px; font-size: 14px; color: #5B6472;">Les points de la version visiteur : ce sont eux que le public retient.</p>
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px;">
+            <sc-for list="{{f.facts}}" as="x" hint-placeholder-count="4">
+              <div style="background: #F6F3EA; border-radius: 16px; padding: 12px 14px;">
+                <div style="font-weight: 700; color: #111C1C;">{{x.t}}</div>
+                <div style="font-size: 15px; color: #364153;">{{x.d}}</div>
+              </div>
+            </sc-for>
+          </div>
+        </section>
         <div style="display: flex; flex-wrap: wrap; gap: 24px;">
           <section style="flex: 1 1 300px; min-width: 0; background: #FFFFFF; border-radius: 24px; padding: 20px; border: 1px solid #E3DFD3;">
             <h2 style="margin: 0 0 12px; font-family: 'Lilita One', system-ui, sans-serif; font-weight: 400; font-size: 24px; letter-spacing: 0.5px; color: #202020;">Systématique</h2>
@@ -667,6 +875,7 @@ details summary{cursor:pointer}
         <p style="margin: -16px 0 0; font-size: 13px; color: #5B6472;">Statuts d'après les Listes rouges de l'OFEV : mammifères 2022, oiseaux nicheurs 2021, reptiles et amphibiens 2023.</p>
       </sc-if>
 
+      <sc-if value="{{isPublic}}" hint-placeholder-val="{{true}}">
       <div id="fiche-quiz" style="scroll-margin-top: 16px; height: 0;"></div>
       <!-- QUIZ -->
       <section style="background: #3F7D58; color: #FFFFFF; border-radius: 28px; padding: 28px 24px;">
@@ -693,6 +902,7 @@ details summary{cursor:pointer}
           </sc-for>
         </div>
       </section>
+      </sc-if>
     </main>
   </sc-if>
 
@@ -765,6 +975,7 @@ details summary{cursor:pointer}
     </main>
   </sc-if>
 
+  <sc-if value="{{hasTabs}}" hint-placeholder-val="{{true}}">
   <nav class="lg-tabbar" aria-label="Navigation principale">
     <sc-for list="{{tabs}}" as="t" hint-placeholder-count="5">
       <button onClick="{{t.go}}" aria-current="{{t.current}}" style="{{t.style}}">
@@ -773,6 +984,7 @@ details summary{cursor:pointer}
       </button>
     </sc-for>
   </nav>
+  </sc-if>
 
   <sc-if value="{{hasToast}}" hint-placeholder-val="{{false}}">
     <div role="status" style="position: fixed; left: 50%; bottom: 96px; z-index: 60; transform: translateX(-50%); animation: lg-toast 3.2s ease-out both; background: #E8A33D; color: #111C1C; border: 2px solid #111C1C; box-shadow: 4px 4px 0 #111C1C; border-radius: 20px; padding: 12px 18px; font-weight: 700; max-width: 90vw; text-align: center;">
@@ -3613,6 +3825,77 @@ var TRACES = [
     answer: "Le mâle perd ses bois chaque année à la fin de l'hiver, puis en refait de nouveaux. Sur cette planche de musée, on les voit grandir et se ramifier d'année en année. Le bouquetin, lui, garde ses cornes toute sa vie." }
 ];
 
+
+// ----- Espace naturaliste : cartes de révision générées à partir des fiches, des chiffres et des pensionnaires -----
+function de(id) { var t = the(id); return t.indexOf("le ") === 0 ? "du " + t.slice(3) : "de " + t; }
+var REV_THEMES = [
+  { key: "all", label: "Tout" },
+  { key: "chiffres", label: "Chiffres clés" },
+  { key: "eco", label: "Écologie et reproduction" },
+  { key: "classif", label: "Statut et classification" },
+  { key: "public", label: "À raconter au public" },
+  { key: "indiv", label: "Pensionnaires" },
+  { key: "parc", label: "Le parc" }
+];
+var CLASS_GROUPS = [
+  { label: "Mammifères", cls: ["Mammifère"] },
+  { label: "Oiseaux", cls: ["Oiseau"] },
+  { label: "Reptiles et amphibiens", cls: ["Reptile", "Amphibien"] },
+  { label: "Races de la fermette", cls: ["Race domestique"] }
+];
+var PROGRAMS = [
+  { t: "Gypaète barbu", sp: "gypaete", d: "La Garenne collabore avec la Fondation Pro Gypaète : les jeunes nés au parc rejoignent le réseau européen d'élevage et sont relâchés dans les Alpes." },
+  { t: "Lynx d'Europe", sp: "lynx", d: "Igor et Rimava forment un couple : La Garenne participe au programme européen Linking Lynx." },
+  { t: "Races suisses rares", sp: "chevre-appenzell", d: "La fermette présente des races domestiques suisses menacées, suivies par ProSpecieRara." }
+];
+function taxoVal(id, rx) { var t = (FICHES[id].taxo || []).filter(function (r) { return rx.test(r.k); })[0]; return t ? t.v : ""; }
+function statusCH(id) {
+  var v = taxoVal(id, /Liste rouge/i);
+  if (v) return v;
+  var r = (FICHES[id].id || []).filter(function (x) { return /^En Suisse/.test(x.k); })[0];
+  return r ? r.v : "";
+}
+var CARDS = [];
+ANIMALS.forEach(function (a) {
+  var id = a.id, f = FICHES[id], s = STATS[id];
+  if (!f) return;
+  var add = function (cat, q, ans) { if (ans) CARDS.push({ cat: cat, sp: id, q: q, a: ans }); };
+  if (s) {
+    add("chiffres", "Combien pèse " + the(id) + " ?", fmtWeight(s.weight) + (s.weightNote ? " (" + s.weightNote + ")" : "") + ".");
+    add("chiffres", "Quelle est la longévité " + de(id) + " ?", isDomestic(id) ? fmtYears(s.lifeCaptive) + " en élevage." : fmtYears(s.lifeWild) + " dans la nature, " + fmtYears(s.lifeCaptive) + " en captivité.");
+    if (s.size && s.size.cm) add("chiffres", "Quelle taille pour " + the(id) + " ?", s.size.label + " : " + fmtCm(s.size.cm) + ".");
+    add("eco", "Quels sont le régime alimentaire et le rythme d'activité " + de(id) + " ?", [s.diet, s.activity].filter(Boolean).join(" · ") + ".");
+    add("eco", "Reproduction " + de(id) + " : combien de jeunes, et après combien de temps ?", [s.young, s.gestation].filter(Boolean).join(" · "));
+  }
+  var latin = taxoVal(id, /^Esp[èe]ce/) || f.latin;
+  add("classif", "Quel est le nom scientifique " + de(id) + " ?", latin);
+  var fam = [taxoVal(id, /^Ordre/), taxoVal(id, /^Famille/)].filter(Boolean).join(" · ");
+  add("classif", "À quel ordre et à quelle famille appartient " + the(id) + " ?", fam);
+  if (!isDomestic(id)) add("classif", "Quel est le statut " + de(id) + " sur la Liste rouge suisse ?", statusCH(id));
+  (f.nat || []).forEach(function (n) { add("eco", The(id) + " : que faut-il retenir sur « " + lc(n.t) + " » ?", n.d); });
+  add("eco", "Quels indices de présence laisse " + the(id) + " ?", f.track);
+  (f.facts || []).forEach(function (x) { add("public", The(id) + " : raconte « " + x.t + " ».", x.d); });
+  var named = INDIVIDUS.filter(function (i) { return i.species === id && !i.group; });
+  if (named.length) add("indiv", "Comment s'appellent les pensionnaires de l'espèce « " + f.name + " » ?", named.map(function (i) { return i.name; }).join(", ") + ".");
+});
+INDIVIDUS.filter(function (i) { return !i.group && FICHES[i.species]; }).forEach(function (i) {
+  var bits = [spName(i.species) + (i.sex === "m" ? ", mâle" : i.sex === "f" ? ", femelle" : "")];
+  if (i.bornText) bits.push(i.bornText);
+  if (i.origin && i.origin !== "Né au parc") bits.push("vient de : " + i.origin);
+  CARDS.push({ cat: "indiv", sp: i.species, q: "Qui est " + i.name + " ?", a: bits.join(" · ") + ". " + (i.trait || "") + (i.story ? " " + i.story : "") });
+});
+SECTORS.filter(function (z) { return z.key !== "all"; }).forEach(function (z) {
+  CARDS.push({ cat: "parc", sp: "", q: "Quelles espèces trouve-t-on dans le secteur « " + z.label + " » ?", a: ANIMALS.filter(function (a) { return a.sector === z.key; }).map(function (a) { return a.name; }).join(", ") + "." });
+});
+PROGRAMS.forEach(function (g) { CARDS.push({ cat: "parc", sp: g.sp, q: g.t + " : quel programme faut-il savoir expliquer ?", a: g.d }); });
+CARDS.push({ cat: "parc", sp: "", q: "Combien d'espèces le parc présente-t-il dans ce carnet, et combien sont des races domestiques ?", a: ANIMALS.length + " espèces, dont " + ANIMALS.filter(function (a) { return a.cls === "Race domestique"; }).length + " races domestiques à la fermette." });
+var REV_SIZE = 10;
+function revDeck(theme, sp) {
+  var idx = [];
+  CARDS.forEach(function (c, i) { if ((theme === "all" || c.cat === theme) && (!sp || c.sp === sp)) idx.push(i); });
+  return { pool: idx.length, deck: shuffle(idx).slice(0, REV_SIZE) };
+}
+
 TRACES.forEach(function (t) {
   var ids = [t.animal].concat(t.wrong);
   for (var i = ids.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var x = ids[i]; ids[i] = ids[j]; ids[j] = x; }
@@ -3625,16 +3908,34 @@ class Component extends DCLogic {
     var r = this.readRoute();
     var saved = {};
     try { saved = JSON.parse(window.localStorage.getItem("garenne-carnet") || "{}") || {}; } catch (e) { saved = {}; }
-    this.state = { view: r.view, seen: saved.seen || [], qGoodAll: saved.goodAll || 0, qNewBadge: "", mode: "public", sector: "all", spot: 24, answers: {}, funIdx: Math.floor(Math.random() * FUN_LIST.length),
+    var space = "visit";
+    try { space = window.localStorage.getItem("garenne-espace") || "visit"; } catch (e) {}
+    space = this.spaceOf(r.view, r.nat ? "nat" : space);
+    var d0 = revDeck("all", "");
+    this.state = { space: space, revTheme: "all", revSp: "", revDeck: d0.deck, revPool: d0.pool, revPos: 0, revFlip: false, revKnown: 0, revCount: d0.deck.length, view: r.view, seen: saved.seen || [], qGoodAll: saved.goodAll || 0, qNewBadge: "", sector: "all", spot: 24, answers: {}, funIdx: Math.floor(Math.random() * FUN_LIST.length),
       traceCat: "all", traceAns: {}, statSort: "name", qMode: "petits", qq: makeQuestion("petits"), qGood: 0, qTotal: 0, qStreak: 0, qBest: saved.best || 0 };
   }
   // Adresses : #lynx (fiche), #pensionnaires, #chiffres, #quiz, #plan ; ?mode=nat pour le mode naturaliste.
   readRoute() {
     var h = "", nat = false;
     try { h = decodeURIComponent((window.location.hash || "").slice(1)); nat = /[?&]mode=nat/.test(window.location.search); } catch (e) {}
-    var map = { "pensionnaires": "indiv", "chiffres": "stats", "quiz": "quiz", "carnet": "carnet", "traces": "traces", "plan": "home", "animaux": "home", "": "home" };
-    var view = map[h] !== undefined ? map[h] : (FICHES[h] ? h : "home");
+    var map = { "pensionnaires": "indiv", "chiffres": "stats", "quiz": "quiz", "carnet": "carnet", "traces": "traces", "plan": "home", "animaux": "home", "visite": "home", "naturaliste": "nat", "parc": "parc", "reviser": "reviser", "": "start" };
+    var view = map[h] !== undefined ? map[h] : (FICHES[h] ? h : "start");
     return { view: view, anchor: (h === "plan" || h === "animaux") ? h : null, nat: nat };
+  }
+  // L'espace (visiteur ou naturaliste) découle de la page ; les pages communes gardent l'espace en cours.
+  spaceOf(view, current) {
+    if (["home", "quiz", "carnet", "traces"].indexOf(view) >= 0) return "visit";
+    if (["nat", "parc", "reviser", "stats"].indexOf(view) >= 0) return "nat";
+    return current || "visit";
+  }
+  setSpace(space) {
+    this.setState({ space: space });
+    try { window.localStorage.setItem("garenne-espace", space); } catch (e) {}
+  }
+  startRev(theme, sp) {
+    var d = revDeck(theme, sp);
+    this.setState({ revTheme: theme, revSp: sp, revDeck: d.deck, revPool: d.pool, revPos: 0, revFlip: false, revKnown: 0, revCount: d.deck.length });
   }
   save(patch) {
     this.setState(patch);
@@ -3651,19 +3952,19 @@ class Component extends DCLogic {
   }
   componentDidMount() {
     var self = this, r = this.readRoute();
-    if (r.nat) this.setState({ mode: "nat" });
     if (r.anchor) setTimeout(function () { var el = document.getElementById(r.anchor); if (el) el.scrollIntoView(); }, 120);
     try {
       window.addEventListener("hashchange", function () {
         var nr = self.readRoute();
-        if (nr.view !== self.state.view) { self.setState({ view: nr.view }); window.scrollTo(0, 0); }
+        if (nr.view !== self.state.view) { self.setState({ view: nr.view }); self.setSpace(self.spaceOf(nr.view, self.state.space)); window.scrollTo(0, 0); }
       });
     } catch (e) {}
   }
   go(view, anchor) {
     this.setState({ view: view });
+    this.setSpace(this.spaceOf(view, this.state.space));
     try {
-      var slug = { "home": anchor || "", "indiv": "pensionnaires", "stats": "chiffres", "quiz": "quiz", "carnet": "carnet" }[view];
+      var slug = { "start": "", "nat": "naturaliste", "home": anchor || "visite", "indiv": "pensionnaires", "stats": "chiffres", "quiz": "quiz", "carnet": "carnet" }[view];
       if (slug === undefined) slug = view;
       var target = slug ? "#" + slug : window.location.pathname + window.location.search;
       if (("#" + slug) !== window.location.hash) history.pushState(null, "", target);
@@ -3793,7 +4094,8 @@ class Component extends DCLogic {
         ? "background: #3F7D58; color: #FFFFFF; border: 2px solid #9FCCB0; border-radius: 999px; padding: 10px 18px; min-height: 44px; font-size: 15px; font-weight: 700;"
         : "background: #E8A33D; color: #111C1C; border: 2px solid #E8A33D; border-radius: 999px; padding: 10px 18px; min-height: 44px; font-size: 15px; font-weight: 700;",
       toggleSeen: function () { self.toggleSeen(fid); },
-      moreLabel: st.mode === "nat" ? "Écologie et statut" : "Le savais-tu ?",
+      moreLabel: st.space === "nat" ? "Écologie et statut" : "Le savais-tu ?",
+      revise: function () { self.startRev("all", fid); self.go("reviser"); },
       jumpFun: function () { var el = document.getElementById("fiche-fun"); if (el) el.scrollIntoView({ behavior: "smooth" }); },
       jumpMore: function () { var el = document.getElementById("fiche-more"); if (el) el.scrollIntoView({ behavior: "smooth" }); },
       jumpQuiz: function () { var el = document.getElementById("fiche-quiz"); if (el) el.scrollIntoView({ behavior: "smooth" }); },
@@ -4031,25 +4333,33 @@ class Component extends DCLogic {
       carnet: "M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3V4zm0 13a3 3 0 0 1 3-3h11M9 8h6",
       plus: "M12 5v14M5 12h14"
     };
-    var tabDefs = [
+    var isNatSpace = st.space === "nat";
+    var tabDefs = isNatSpace ? [
+      { key: "nat", label: "Espèces", icon: ICONS.animaux, go: function () { self.go("nat"); } },
+      { key: "parc", label: "Le parc", icon: ICONS.plan, go: function () { self.go("parc"); } },
+      { key: "reviser", label: "Réviser", icon: ICONS.quiz, go: function () { self.go("reviser"); } },
+      { key: "stats", label: "Chiffres", icon: ICONS.carnet, go: function () { self.go("stats"); } },
+      { key: "indiv", label: "Pensionnaires", icon: ICONS.plus, go: function () { self.go("indiv"); } }
+    ] : [
       { key: "home", label: "Animaux", icon: ICONS.animaux, go: function () { self.go("home", "animaux"); } },
       { key: "plan", label: "Plan", icon: ICONS.plan, go: function () { self.go("home", "plan"); } },
       { key: "quiz", label: "Quiz", icon: ICONS.quiz, go: function () { self.go("quiz"); } },
       { key: "carnet", label: "Carnet " + st.seen.length + "/" + ANIMALS.length, icon: ICONS.carnet, go: function () { self.go("carnet"); } },
-      { key: "more", label: "Plus", icon: ICONS.plus, go: function () { self.go(st.view === "indiv" ? "stats" : st.view === "stats" ? "traces" : "indiv"); } }
+      { key: "more", label: "Plus", icon: ICONS.plus, go: function () { self.go(st.view === "indiv" ? "traces" : "indiv"); } }
     ];
-    var activeTab = st.view === "quiz" ? "quiz" : st.view === "carnet" ? "carnet" : (st.view === "indiv" || st.view === "stats" || st.view === "traces") ? "more" : "home";
+    var activeTab = isNatSpace ? (["parc", "reviser", "stats", "indiv"].indexOf(st.view) >= 0 ? st.view : "nat")
+      : st.view === "quiz" ? "quiz" : st.view === "carnet" ? "carnet" : (st.view === "indiv" || st.view === "traces") ? "more" : "home";
     var tabs = tabDefs.map(function (t) {
       var on = t.key === activeTab;
-      return { label: t.key === "more" ? (st.view === "indiv" ? "Chiffres" : st.view === "stats" ? "Traces" : "Pensionnaires") : t.label, icon: t.icon, go: t.go, current: on ? "page" : "false",
+      return { label: t.key === "more" ? (st.view === "indiv" ? "Traces" : "Pensionnaires") : t.label, icon: t.icon, go: t.go, current: on ? "page" : "false",
         style: "flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 6px 2px; min-height: 52px; border: 0; border-radius: 14px; " + (on ? "background: #3F7D58; color: #FFFFFF;" : "background: transparent; color: #D5E0DA;") };
     });
 
     // ----- clé des traces -----
-    var chip = function (on) { return "border-radius: 999px; padding: 10px 16px; min-height: 44px; font-size: 15px; font-weight: 700; border: 2px solid #111C1C; " + (on ? "background: #111C1C; color: #FFFFFF;" : "background: #FFFFFF; color: #111C1C;"); };
+    var tChip = function (on) { return "border-radius: 999px; padding: 10px 16px; min-height: 44px; font-size: 15px; font-weight: 700; border: 2px solid #111C1C; " + (on ? "background: #111C1C; color: #FFFFFF;" : "background: #FFFFFF; color: #111C1C;"); };
     var traceCats = TRACE_CATS.map(function (c) {
       var on = st.traceCat === c.key;
-      return { label: c.label, pressed: on ? "true" : "false", style: chip(on), pick: function () { self.setState({ traceCat: c.key }); } };
+      return { label: c.label, pressed: on ? "true" : "false", style: tChip(on), pick: function () { self.setState({ traceCat: c.key }); } };
     });
     var traceCards = TRACES.filter(function (t) { return st.traceCat === "all" || t.cat === st.traceCat; }).map(function (t) {
       var a = ANIMALS.filter(function (x) { return x.id === t.animal; })[0];
@@ -4070,7 +4380,90 @@ class Component extends DCLogic {
         goFiche: function () { self.go(t.animal); } };
     });
 
+    // ----- espaces : accueil à deux cartes, navigation, espace naturaliste -----
+    var imgOf = function (id) { return animalById(id).img; };
+    var cta = function (bg, fg) { return "align-self: flex-start; margin-top: 6px; background: " + bg + "; color: " + fg + "; border-radius: 999px; padding: 10px 18px; font-size: 16px; font-weight: 700;"; };
+    var spaces = [
+      { kicker: "Je visite le parc", title: "Espace visiteur", text: "Pour la visite en famille : repérer les animaux sur le plan, les cocher dans son carnet, jouer et gagner des badges.",
+        tags: ["Plan du parc", "Carnet « J'ai vu »", "Quiz", "Clé des traces"], ctaLabel: "Commencer la visite", cta: cta("#E8A33D", "#111C1C"), shadow: "6px 6px 0 #E8A33D",
+        img: imgOf("renard"), pos: POS["renard"] || "50% 50%", go: function () { self.go("home"); } },
+      { kicker: "J'apprends et je m'entraîne", title: "Espace naturaliste", text: "Pour apprendre le parc et ses espèces en profondeur : fiches complètes, chiffres, pensionnaires et cartes de révision.",
+        tags: ["Le parc à connaître", "Fiches complètes", "Espèces en chiffres", "Cartes de révision"], ctaLabel: "Ouvrir l'espace naturaliste", cta: cta("#3F7D58", "#FFFFFF"), shadow: "6px 6px 0 #3F7D58",
+        img: imgOf("gypaete"), pos: POS["gypaete"] || "50% 50%", go: function () { self.go("nat"); } }
+    ];
+    var navDefs = st.view === "start" ? [] : isNatSpace ? [
+      { label: "Les espèces", view: "nat" }, { label: "Le parc", view: "parc" }, { label: "Pensionnaires", view: "indiv" },
+      { label: "Espèces en chiffres", view: "stats" }, { label: "Réviser", view: "reviser" }
+    ] : [
+      { label: "Les animaux", view: "home" }, { label: "Plan du parc", view: "home", anchor: "plan" }, { label: "Pensionnaires", view: "indiv" },
+      { label: "Quiz", view: "quiz" }, { label: "Traces", view: "traces" }, { label: "Mon carnet · " + st.seen.length + "/" + ANIMALS.length, view: "carnet" }
+    ];
+    var navItems = navDefs.map(function (n) {
+      var on = !n.anchor && st.view === n.view;
+      return { label: n.label, current: on ? "page" : "false", style: navBtn(on), go: function () { self.go(n.view, n.anchor); } };
+    });
+    if (st.view !== "start") navItems.push({ label: isNatSpace ? "↔ Espace visiteur" : "↔ Espace naturaliste", current: "false",
+      style: navBtn(false) + " border: 1px solid #3A4A4A;", go: function () { self.go(isNatSpace ? "home" : "nat"); } });
+    var natTiles = [
+      { title: "Le parc à connaître", text: "Secteurs, programmes, origine des pensionnaires.", cta: "Ouvrir", go: function () { self.go("parc"); } },
+      { title: "Réviser", text: CARDS.length + " cartes de révision, par séries de " + REV_SIZE + ".", cta: "S'entraîner", go: function () { self.startRev("all", ""); self.go("reviser"); } },
+      { title: "Espèces en chiffres", text: "Poids, longévité, reproduction : le tableau comparatif.", cta: "Comparer", go: function () { self.go("stats"); } },
+      { title: "Nos pensionnaires", text: "Chaque animal nommé, son histoire et ses signes distinctifs.", cta: "Les reconnaître", go: function () { self.go("indiv"); } }
+    ];
+    var natGroups = CLASS_GROUPS.map(function (g) {
+      var items = ANIMALS.filter(function (a) { return g.cls.indexOf(a.cls) >= 0 && FICHES[a.id]; }).map(function (a) {
+        return { name: a.name, latin: a.latin, img: a.img, pos: POS[a.id] || "50% 50%", status: isDomestic(a.id) ? "Race domestique" : (statusCH(a.id) ? "Liste rouge CH : " + statusCH(a.id) : ""),
+          open: function () { self.go(a.id); }, revise: function () { self.startRev("all", a.id); self.go("reviser"); } };
+      });
+      return { label: g.label, count: items.length, items: items };
+    });
+    var named = INDIVIDUS.filter(function (i) { return !i.group; });
+    var countCls = function (list) { return ANIMALS.filter(function (a) { return list.indexOf(a.cls) >= 0; }).length; };
+    var parcNumbers = [
+      { v: ANIMALS.length, k: "espèces et races" }, { v: countCls(["Mammifère"]), k: "mammifères" }, { v: countCls(["Oiseau"]), k: "oiseaux" },
+      { v: countCls(["Reptile", "Amphibien"]), k: "reptiles et amphibiens" }, { v: countCls(["Race domestique"]), k: "races domestiques" }, { v: named.length, k: "pensionnaires nommés" }
+    ];
+    var parcSectors = SECTORS.filter(function (z) { return z.key !== "all"; }).map(function (z) {
+      var items = ANIMALS.filter(function (a) { return a.sector === z.key; }).map(function (a) {
+        return { label: (SPOT_OF[a.name] ? SPOT_OF[a.name] + " · " : "") + a.name, open: function () { self.go(a.id); } };
+      });
+      return { label: z.label, count: items.length, items: items };
+    });
+    var parcPrograms = PROGRAMS.map(function (g) { return { t: g.t, d: g.d, cta: "Fiche : " + spName(g.sp), open: function () { self.go(g.sp); } }; });
+    var originKeys = uniq(named.map(function (i) { return i.origin || ""; }).filter(Boolean));
+    var parcOrigins = originKeys.map(function (o) {
+      var l = named.filter(function (i) { return i.origin === o; });
+      return { label: o, count: l.length, names: l.map(function (i) { return i.name + " (" + lc(spName(i.species)) + ")"; }).join(", ") };
+    }).sort(function (x, y) { return y.count - x.count; });
+    var rc = CARDS[st.revDeck[st.revPos]];
+    var revDone = !rc && st.revCount > 0;
+    var revNext = function (known) {
+      var deck = st.revDeck.slice();
+      if (!known) deck.push(deck[st.revPos]);
+      self.setState({ revDeck: deck, revPos: st.revPos + 1, revFlip: false, revKnown: st.revKnown + (known && st.revPos < st.revCount ? 1 : 0) });
+    };
+    var themeLabel = function (k) { return REV_THEMES.filter(function (t) { return t.key === k; })[0].label; };
+    var rev = {
+      themes: REV_THEMES.map(function (t) { var on = st.revTheme === t.key; return { label: t.label, pressed: on ? "true" : "false", style: tChip(on), pick: function () { self.startRev(t.key, st.revSp); } }; }),
+      hasSp: !!st.revSp, spName: st.revSp ? spName(st.revSp) : "", clearSp: function () { self.startRev(st.revTheme, ""); },
+      playing: !!rc, done: revDone, empty: st.revCount === 0,
+      n: Math.min(st.revPos + 1, st.revDeck.length), total: st.revDeck.length, pool: st.revPool,
+      bar: "height: 100%; background: #3F7D58; border-radius: 999px; width: " + Math.round(st.revPos / Math.max(1, st.revDeck.length) * 100) + "%;",
+      cat: rc ? themeLabel(rc.cat) + (rc.sp ? " · " + spName(rc.sp) : "") : "", q: rc ? rc.q : "", a: rc ? rc.a : "",
+      front: !st.revFlip, back: !!st.revFlip, flip: function () { self.setState({ revFlip: true }); },
+      known: function () { revNext(true); }, again: function () { revNext(false); },
+      hasFiche: !!(rc && rc.sp), openFiche: function () { if (rc && rc.sp) self.go(rc.sp); },
+      summary: st.revKnown + " carte" + (st.revKnown > 1 ? "s" : "") + " sur " + st.revCount + " sue" + (st.revKnown > 1 ? "s" : "") + " du premier coup.",
+      restart: function () { self.startRev(st.revTheme, st.revSp); }
+    };
+
     return {
+      isStart: st.view === "start", isNatHub: st.view === "nat", isParc: st.view === "parc", isRev: st.view === "reviser",
+      spaces: spaces, navItems: navItems, hasTabs: st.view !== "start", natTiles: natTiles, natGroups: natGroups,
+      parcNumbers: parcNumbers, parcSectors: parcSectors, parcPrograms: parcPrograms, parcOrigins: parcOrigins, rev: rev,
+      spaceLabel: st.view === "start" ? "Carnet de faune" : isNatSpace ? "Espace naturaliste" : "Espace visiteur",
+      goStart: function () { self.go("start"); },
+      goBack: function () { self.go(isNatSpace ? "nat" : "home"); }, backLabel: isNatSpace ? "Toutes les espèces" : "Tous les animaux",
       traceCats: traceCats, traceCards: traceCards,
       traceScore: (function () { var n = TRACES.filter(function (t) { return st.traceAns[t.id] === t.animal; }).length, d = Object.keys(st.traceAns).length; return d ? n + " bonne" + (n > 1 ? "s" : "") + " réponse" + (n > 1 ? "s" : "") + " sur " + d + " · " + TRACES.length + " indices à découvrir" : TRACES.length + " indices à découvrir : à toi de jouer !"; })(), isTraces: st.view === "traces", navTraces: st.view === "traces" ? "page" : "false", navTracesStyle: navBtn(st.view === "traces"),
       goTraces: function () { self.go("traces"); },
@@ -4093,10 +4486,10 @@ class Component extends DCLogic {
       goMap: function () { self.go("home", "plan"); },
       spots: spots, legend: legend, unplaced: unplaced,
       isLynx: fid === "lynx", isBoar: fid === "sanglier", hasTrackArt: fid === "lynx" || fid === "sanglier",
-      isPublic: st.mode === "public", isNat: st.mode === "nat",
-      modePublicStyle: pill(st.mode === "public"), modeNatStyle: pill(st.mode === "nat"),
-      setPublic: function () { self.setState({ mode: "public" }); },
-      setNat: function () { self.setState({ mode: "nat" }); },
+      isPublic: st.space !== "nat", isNat: st.space === "nat",
+      modePublicStyle: pill(st.space !== "nat"), modeNatStyle: pill(st.space === "nat"),
+      setPublic: function () { self.setSpace("visit"); },
+      setNat: function () { self.setSpace("nat"); },
       goHome: function () { self.go("home"); },
       totalCount: ANIMALS.length,
       sectors: sectors, groups: groups, months: MONTHS,
