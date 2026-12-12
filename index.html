@@ -329,14 +329,14 @@ details summary{cursor:pointer}
 
   <!-- ===================== CATALOGUE ===================== -->
   <sc-if value="{{isHome}}" hint-placeholder-val="{{true}}">
-    <section style="position: relative; color: #FFFFFF; min-height: 460px; display: flex; align-items: flex-end; overflow: hidden; background: #111C1C;">
+    <section style="position: relative; color: #FFFFFF; display: flex; align-items: flex-end; overflow: hidden; background: #111C1C;">
       <img src="assets/accueil.jpg" alt="La grande volière de La Garenne au milieu des arbres d'automne" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block;">
       <div style="position: absolute; inset: 0; background: rgba(17, 28, 28, 0.5);"></div>
-      <div style="position: relative; width: 100%; max-width: 1200px; margin: 0 auto; padding: 120px 20px 48px; display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-end; justify-content: space-between; box-sizing: border-box;">
+      <div style="position: relative; width: 100%; max-width: 1200px; margin: 0 auto; padding: 44px 20px 28px; display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-end; justify-content: space-between; box-sizing: border-box;">
         <div style="flex: 1 1 420px; min-width: 0;">
           <p style="margin: 0 0 8px; font-size: 14px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: #D7EBDD;">Parc animalier · Le Vaud</p>
-          <h1 style="margin: 0; font-family: 'Lilita One', system-ui, sans-serif; font-weight: 400; font-size: 56px; line-height: 1.05; letter-spacing: 0.8px;">Qui vit à La Garenne&nbsp;?</h1>
-          <p style="margin: 16px 0 0; font-size: 18px; max-width: 560px; color: #F1F6F3;">Les ambassadeurs de la faune sauvage de Suisse, presque tous passés par notre centre de soins. Trouve-les sur le plan, coche ceux que tu vois et teste-toi au quiz !</p>
+          <h1 style="margin: 0; font-family: 'Lilita One', system-ui, sans-serif; font-weight: 400; font-size: 44px; line-height: 1.05; letter-spacing: 0.8px;">Qui vit à La Garenne&nbsp;?</h1>
+          <p style="margin: 10px 0 0; font-size: 18px; max-width: 560px; color: #F1F6F3;">Trouve-les sur le plan, coche ceux que tu vois et teste-toi au quiz !</p>
         </div>
         <div style="display: flex; gap: 12px; flex-wrap: wrap;">
           <div style="background: #FFFFFF; color: #111C1C; border-radius: 20px; padding: 16px 22px; min-width: 120px;">
@@ -351,31 +351,7 @@ details summary{cursor:pointer}
       </div>
     </section>
 
-    <section style="max-width: 1200px; margin: 0 auto; padding: 32px 20px 0;">
-      <div style="background: #E8A33D; color: #111C1C; border: 2px solid #111C1C; border-radius: 28px; box-shadow: 6px 6px 0 #111C1C; padding: 20px 24px; display: flex; flex-wrap: wrap; gap: 20px; align-items: center;">
-        <img src="{{fun.img}}" alt="{{fun.name}}" style="width: 112px; height: 112px; border-radius: 20px; border: 2px solid #111C1C; object-fit: cover; object-position: {{fun.pos}}; flex: none;">
-        <div style="flex: 1 1 320px; min-width: 0;">
-          <p style="margin: 0; font-size: 13px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase;">Fun fact · {{fun.name}}</p>
-          <p style="margin: 6px 0 0; font-family: 'Lilita One', system-ui, sans-serif; font-size: 23px; line-height: 1.3; letter-spacing: 0.2px;">{{fun.text}}</p>
-        </div>
-        <div style="display: flex; flex-wrap: wrap; gap: 10px;">
-          <button onClick="{{fun.next}}" style="background: #111C1C; color: #FFFFFF; border: 2px solid #111C1C; border-radius: 999px; padding: 10px 18px; min-height: 44px; font-size: 15px; font-weight: 700;">Encore un !</button>
-          <button onClick="{{fun.open}}" style="background: #FFFFFF; color: #111C1C; border: 2px solid #111C1C; border-radius: 999px; padding: 10px 18px; min-height: 44px; font-size: 15px; font-weight: 700;">Voir la fiche</button>
-        </div>
-      </div>
-    </section>
-
-    <section style="max-width: 1200px; margin: 0 auto; padding: 20px 20px 0;">
-      <button onClick="{{goMission}}" style="width: 100%; text-align: left; background: #3F7D58; color: #FFFFFF; border: 0; border-radius: 24px; padding: 18px 22px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between;">
-        <span style="flex: 1 1 280px; min-width: 0;">
-          <span style="display: block; font-family: 'Lilita One', system-ui, sans-serif; font-weight: 400; font-size: 24px; letter-spacing: 0.4px;">Pourquoi ce parc existe</span>
-          <span style="display: block; margin-top: 4px; font-size: 16px; color: #EAF4EE;">Plus de 8 animaux sur 10 viennent du centre de soins. Découvre pourquoi ils vivent ici.</span>
-        </span>
-        <span style="background: #FFFFFF; color: #111C1C; border-radius: 999px; padding: 10px 18px; font-size: 15px; font-weight: 700;">La mission →</span>
-      </button>
-    </section>
-
-    <section id="plan" style="max-width: 1200px; margin: 0 auto; padding: 40px 20px 8px; scroll-margin-top: 16px;">
+    <section id="plan" style="max-width: 1200px; margin: 0 auto; padding: 28px 20px 8px; scroll-margin-top: 16px;">
       <h2 style="margin: 0; font-family: 'Lilita One', system-ui, sans-serif; font-weight: 400; font-size: 36px; letter-spacing: 0.6px; color: #202020;">Où trouver chaque animal&nbsp;?</h2>
       <p style="margin: 6px 0 20px; font-size: 16px; color: #364153;">Touche un numéro du plan pour voir qui y vit, puis ouvre sa fiche.</p>
       <div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start;">
@@ -429,6 +405,30 @@ details summary{cursor:pointer}
       </div>
     </section>
 
+    <section style="max-width: 1200px; margin: 0 auto; padding: 32px 20px 0;">
+      <div style="background: #E8A33D; color: #111C1C; border: 2px solid #111C1C; border-radius: 28px; box-shadow: 6px 6px 0 #111C1C; padding: 20px 24px; display: flex; flex-wrap: wrap; gap: 20px; align-items: center;">
+        <img src="{{fun.img}}" alt="{{fun.name}}" style="width: 112px; height: 112px; border-radius: 20px; border: 2px solid #111C1C; object-fit: cover; object-position: {{fun.pos}}; flex: none;">
+        <div style="flex: 1 1 320px; min-width: 0;">
+          <p style="margin: 0; font-size: 13px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase;">Fun fact · {{fun.name}}</p>
+          <p style="margin: 6px 0 0; font-family: 'Lilita One', system-ui, sans-serif; font-size: 23px; line-height: 1.3; letter-spacing: 0.2px;">{{fun.text}}</p>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+          <button onClick="{{fun.next}}" style="background: #111C1C; color: #FFFFFF; border: 2px solid #111C1C; border-radius: 999px; padding: 10px 18px; min-height: 44px; font-size: 15px; font-weight: 700;">Encore un !</button>
+          <button onClick="{{fun.open}}" style="background: #FFFFFF; color: #111C1C; border: 2px solid #111C1C; border-radius: 999px; padding: 10px 18px; min-height: 44px; font-size: 15px; font-weight: 700;">Voir la fiche</button>
+        </div>
+      </div>
+    </section>
+
+    <section style="max-width: 1200px; margin: 0 auto; padding: 20px 20px 0;">
+      <button onClick="{{goMission}}" style="width: 100%; text-align: left; background: #3F7D58; color: #FFFFFF; border: 0; border-radius: 24px; padding: 18px 22px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between;">
+        <span style="flex: 1 1 280px; min-width: 0;">
+          <span style="display: block; font-family: 'Lilita One', system-ui, sans-serif; font-weight: 400; font-size: 24px; letter-spacing: 0.4px;">Pourquoi ce parc existe</span>
+          <span style="display: block; margin-top: 4px; font-size: 16px; color: #EAF4EE;">Plus de 8 animaux sur 10 viennent du centre de soins. Découvre pourquoi ils vivent ici.</span>
+        </span>
+        <span style="background: #FFFFFF; color: #111C1C; border-radius: 999px; padding: 10px 18px; font-size: 15px; font-weight: 700;">La mission →</span>
+      </button>
+    </section>
+
     <main id="animaux" style="max-width: 1200px; margin: 0 auto; padding: 32px 20px 64px; scroll-margin-top: 16px;">
       <h2 style="margin: 0 0 16px; font-family: 'Lilita One', system-ui, sans-serif; font-weight: 400; font-size: 36px; letter-spacing: 0.6px; color: #202020;">Les animaux par zone</h2>
       <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 24px;">
@@ -454,7 +454,6 @@ details summary{cursor:pointer}
                   </div>
                   <div style="padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 2px;">
                     <span style="font-family: 'Lilita One', system-ui, sans-serif; font-size: 22px; letter-spacing: 0.4px;">{{a.name}}</span>
-                    <span style="font-style: italic; font-size: 14px; color: #5B6472;">{{a.latin}}</span>
                     <span style="font-size: 13px; color: #2F6446; font-weight: 600; margin-top: 6px;">{{a.nick}}</span>
                     <span style="font-size: 13px; color: #5B6472; margin-top: 6px;">Où : {{a.zone}}</span>
                     <span style="font-size: 14px; font-weight: 700; color: #2F6446; margin-top: 8px;">Ouvrir la fiche →</span>
@@ -472,7 +471,6 @@ details summary{cursor:pointer}
                   </div>
                   <div style="padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 2px;">
                     <span style="font-family: 'Lilita One', system-ui, sans-serif; font-size: 20px; letter-spacing: 0.4px;">{{a.name}}</span>
-                    <span style="font-style: italic; font-size: 14px; color: #5B6472;">{{a.latin}}</span>
                     <span style="font-size: 13px; color: #2F6446; font-weight: 600;">{{a.nick}}</span>
                     <span style="font-size: 13px; color: #5B6472; margin-top: 6px;">Où : {{a.zone}}</span>
                     <span style="font-size: 13px; color: #5B6472;">Fiche bientôt disponible</span>
@@ -704,6 +702,7 @@ details summary{cursor:pointer}
           <div style="display: flex; justify-content: space-between; font-weight: 700;"><span>{{seenCount}} / {{totalCount}} animaux vus</span><span>{{seenPct}} %</span></div>
           <div style="height: 14px; background: rgba(255,255,255,0.25); border-radius: 999px; margin-top: 6px; overflow: hidden;"><div style="{{seenBar}}"></div></div>
         </div>
+        <button onClick="{{showBadges}}" style="margin-top: 16px; display: inline-flex; flex-wrap: wrap; gap: 8px; align-items: center; text-align: left; background: #E8A33D; color: #111C1C; border: 2px solid #111C1C; border-radius: 999px; padding: 8px 16px; min-height: 44px; font-size: 15px; font-weight: 700;">★ {{badgeCount}} / {{badgeTotal}} badges · {{nextBadge}}</button>
       </div>
     </section>
     <main style="max-width: 1200px; margin: 0 auto; padding: 28px 20px 64px; display: flex; flex-direction: column; gap: 28px;">
@@ -731,13 +730,13 @@ details summary{cursor:pointer}
         </div>
         <button onClick="{{resetCarnet}}" style="margin-top: 20px; background: none; border: 0; color: #5B6472; text-decoration: underline; font-size: 14px; min-height: 44px;">Recommencer mon carnet</button>
       </section>
-      <section>
+      <section id="badges" style="scroll-margin-top: 16px;">
         <button onClick="{{toggleBadges}}" aria-expanded="{{badgesOpenAttr}}" style="width: 100%; text-align: left; background: #FFFFFF; color: #111C1C; border: 2px solid #111C1C; border-radius: 20px; padding: 14px 18px; min-height: 56px; display: flex; align-items: center; justify-content: space-between; gap: 12px;">
           <span style="font-family: 'Lilita One', system-ui, sans-serif; font-weight: 400; font-size: 24px; letter-spacing: 0.4px;">Mes badges · {{badgeCount}} / {{badgeTotal}}</span>
           <span style="font-size: 14px; font-weight: 700; color: #2F6446;">{{badgesToggleLabel}}</span>
         </button>
         <sc-if value="{{badgesOpen}}" hint-placeholder-val="{{false}}">
-          <p style="margin: 12px 0 10px; font-size: 15px; color: #364153;">On les gagne en cochant des animaux et en jouant au quiz.</p>
+          <p style="margin: 12px 0 10px; font-size: 15px; color: #364153;">On les gagne en cochant des animaux, en jouant au quiz et en reconnaissant les traces.</p>
         <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(155px, 1fr)); gap: 10px;">
           <sc-for list="{{badges}}" as="b" hint-placeholder-count="8">
             <div style="{{b.style}}">
@@ -882,12 +881,15 @@ details summary{cursor:pointer}
       </section>
       </sc-if>
 
+      <sc-if value="{{isNat}}" hint-placeholder-val="{{false}}">
       <div id="fiche-more" style="scroll-margin-top: 16px; height: 0;"></div>
+      </sc-if>
       <!-- PUBLIC -->
       <sc-if value="{{isPublic}}" hint-placeholder-val="{{true}}">
-        <div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: stretch;">
+        <details id="fiche-more" style="scroll-margin-top: 16px; background: #F6F3EA; border: 2px solid #111C1C; border-radius: 24px; padding: 14px 18px;">
+        <summary style="font-family: 'Lilita One', system-ui, sans-serif; font-size: 24px; letter-spacing: 0.4px; color: #111C1C; min-height: 44px; display: flex; align-items: center; gap: 10px;">Le savais-tu&nbsp;? <span style="font-family: Inter, system-ui, sans-serif; font-size: 14px; font-weight: 700; color: #2F6446;">Touche pour en lire plus</span></summary>
+        <div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: stretch; margin-top: 14px;">
           <section style="flex: 999 1 520px; min-width: 0;">
-            <h2 style="margin: 0 0 16px; font-family: 'Lilita One', system-ui, sans-serif; font-weight: 400; font-size: 30px; letter-spacing: 0.6px; color: #202020;">Le savais-tu&nbsp;?</h2>
             <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px;">
               <sc-for list="{{f.facts}}" as="x" hint-placeholder-count="4">
                 <div style="background: #FFFFFF; border-radius: 20px; padding: 18px; border: 2px solid #111C1C; box-shadow: 4px 4px 0 #E8A33D;">
@@ -917,6 +919,7 @@ details summary{cursor:pointer}
           </section>
           </sc-if>
         </div>
+        </details>
       </sc-if>
 
       <!-- NATURALISTE -->
@@ -1101,16 +1104,8 @@ details summary{cursor:pointer}
           <button onClick="{{c.pick}}" aria-pressed="{{c.pressed}}" style="{{c.style}}">{{c.label}}</button>
         </sc-for>
       </div>
-      <section style="background: #111C1C; color: #FFFFFF; border-radius: 24px; padding: 20px 24px;">
-        <h2 style="margin: 0; font-family: 'Lilita One', system-ui, sans-serif; font-weight: 400; font-size: 22px; letter-spacing: 0.5px;">Les trois règles du pisteur</h2>
-        <ul style="margin: 10px 0 0; padding-left: 20px; font-size: 15px; color: #DCE6E1; line-height: 1.5;">
-          <li>On regarde, on ne touche pas : un indice déplacé ne raconte plus rien, et certains peuvent transmettre des parasites.</li>
-          <li>On ne suit pas une piste fraîche jusqu'au terrier ou au nid : l'animal a besoin de calme.</li>
-          <li>Un indice rare ? Une photo avec un objet à côté pour l'échelle, la date et le lieu. Une trace ne suffit presque jamais pour être sûr : c'est le garde-faune qui confirme.</li>
-        </ul>
-      </section>
-      <p role="status" style="margin: 0; font-weight: 700; font-size: 16px; color: #111C1C;">{{traceScore}}</p>
-      <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px;">
+      <p role="status" style="margin: 0; font-weight: 700; font-size: 16px; color: #111C1C;">{{tracePos}} · {{traceScore}}</p>
+      <div style="width: 100%; max-width: 520px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px;">
         <sc-for list="{{traceCards}}" as="t" hint-placeholder-count="6">
           <article style="background: #FFFFFF; border: 2px solid #111C1C; border-radius: 24px; overflow: hidden; display: flex; flex-direction: column;">
             <div style="aspect-ratio: 4 / 3; background: #F6F3EA; display: flex; align-items: center; justify-content: center; border-bottom: 2px solid #111C1C;">
@@ -1151,7 +1146,19 @@ details summary{cursor:pointer}
             </div>
           </article>
         </sc-for>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+          <button onClick="{{tracePrev}}" style="{{tracePrevStyle}}">← Précédent</button>
+          <button onClick="{{traceNext}}" style="{{traceNextStyle}}">Indice suivant →</button>
+        </div>
       </div>
+      <section style="background: #111C1C; color: #FFFFFF; border-radius: 24px; padding: 20px 24px;">
+        <h2 style="margin: 0; font-family: 'Lilita One', system-ui, sans-serif; font-weight: 400; font-size: 22px; letter-spacing: 0.5px;">Les trois règles du pisteur</h2>
+        <ul style="margin: 10px 0 0; padding-left: 20px; font-size: 15px; color: #DCE6E1; line-height: 1.5;">
+          <li>On regarde, on ne touche pas : un indice déplacé ne raconte plus rien, et certains peuvent transmettre des parasites.</li>
+          <li>On ne suit pas une piste fraîche jusqu'au terrier ou au nid : l'animal a besoin de calme.</li>
+          <li>Un indice rare ? Une photo avec un objet à côté pour l'échelle, la date et le lieu. Une trace ne suffit presque jamais pour être sûr : c'est le garde-faune qui confirme.</li>
+        </ul>
+      </section>
       <p style="margin: 0; font-size: 14px; color: #5B6472;">Tu as trouvé un indice intéressant ? Chaque fiche explique où le signaler (bloc « Observer et signaler »).</p>
     </main>
   </sc-if>
@@ -1725,7 +1732,9 @@ Object.assign(FICHES, {
       { t: "Des bois tout neufs", d: "Chaque fin d'hiver, le cerf perd ses bois. Ils repoussent en quelques mois, jusqu'à 2 cm par jour !" },
       { t: "Le brame", d: "En septembre, les mâles poussent de puissants cris rauques pour impressionner les rivaux et les biches." },
       { t: "Faon tacheté", d: "Le jeune naît avec des taches blanches qui le camouflent dans la lumière du sous-bois." },
-      { t: "Bois ≠ cornes", d: "Les bois sont en os et tombent chaque année ; les cornes des chèvres, elles, restent toute la vie." }
+      { t: "Bois ≠ cornes", d: "Les bois sont en os et tombent chaque année ; les cornes des chèvres, elles, restent toute la vie." },
+      { t: "Faon, hère, daguet", d: "Le petit est un faon. À 6 mois, le jeune mâle devient un hère : il n'a pas encore de bois. À 1 an, ses premiers bois poussent et on l'appelle daguet." },
+      { t: "Les dagues", d: "Les premiers bois du jeune cerf sont deux pointes toutes simples, sans branches : les dagues. Elles tombent au printemps suivant, et des bois ramifiés les remplacent." }
     ],
     sizes: [
       { label: "Enfant de 6 ans", cm: 115, color: "#E8A33D" },
@@ -1740,7 +1749,8 @@ Object.assign(FICHES, {
       { t: "Écologie", d: "Grand ruminant grégaire ; hardes de biches et jeunes séparées des mâles hors du rut. Fréquente forêts, lisières et pâturages jusqu'à l'étage subalpin, avec des migrations saisonnières entre quartiers d'été en altitude et quartiers d'hiver plus bas. Peut causer des dégâts d'abroutissement et d'écorçage en forêt." },
       { t: "Reproduction", d: "Rut (brame) de mi-septembre à mi-octobre, les mâles dominants défendant un harem. Gestation d'environ 8 mois, un seul faon (rarement deux) né en mai–juin. Les bois tombent en fin d'hiver et repoussent sous un velours jusqu'à l'été." },
       { t: "Statut et menaces en Suisse", d: "Disparu de Suisse au XIXe siècle, il a recolonisé le pays depuis l'Autriche et le Liechtenstein vers la fin du XIXe siècle, d'abord dans les Grisons. Aujourd'hui répandu et en expansion vers l'ouest et le Plateau, il est classé non menacé (LC) et régulé par la chasse ; la fragmentation par les autoroutes reste un enjeu de connectivité." },
-      { t: "Identification", d: "Pelage brun-roux en été, gris-brun en hiver, grand miroir fessier clair à bord sombre, courte queue. Le mâle adulte porte des bois ramifiés et une crinière en hiver. Beaucoup plus grand que le chevreuil." }
+      { t: "Identification", d: "Pelage brun-roux en été, gris-brun en hiver, grand miroir fessier clair à bord sombre, courte queue. Le mâle adulte porte des bois ramifiés et une crinière en hiver. Beaucoup plus grand que le chevreuil." },
+      { t: "Âges et vocabulaire", d: "Faon : le jeune des deux sexes, de la naissance à 6 mois ; il porte une livrée tachetée de blanc jusqu'à 4 mois environ. Hère : jeune mâle de 6 mois à 1 an, sans bois ; les pivots, socles osseux des futurs bois, se forment à partir de 9 mois. La jeune femelle, elle, reste « faon » jusqu'à 1 an. Daguet : mâle de 1 à 2 ans, qui porte ses premiers bois, les dagues, deux tiges simples sans ramification. Bichette : femelle de 1 à 2 ans, avant de devenir biche. Les dagues tombent au printemps, plus tard que les bois des vieux cerfs, puis repoussent ramifiées." }
     ],
     cal: [
       { label: "Brame", months: [9, 10], color: "#3F7D58" },
@@ -1752,7 +1762,10 @@ Object.assign(FICHES, {
     quiz: [
       { q: "Que se passe-t-il chaque année avec les bois du cerf ?", o: ["Ils tombent puis repoussent", "Ils changent de couleur", "Ils restent toute la vie"], a: 0, e: "Ils tombent en fin d'hiver et repoussent jusqu'à l'été." },
       { q: "Comment s'appelle le cri du cerf en automne ?", o: ["Le hululement", "Le brame", "Le chant du coq"], a: 1, e: "Le brame accompagne la période de reproduction, en septembre–octobre." },
-      { q: "Combien de petits la biche a-t-elle en général ?", o: ["Une dizaine", "Trois", "Un seul faon"], a: 2, e: "Elle met bas un seul faon, rarement deux." }
+      { q: "Combien de petits la biche a-t-elle en général ?", o: ["Une dizaine", "Trois", "Un seul faon"], a: 2, e: "Elle met bas un seul faon, rarement deux." },
+      { q: "Comment appelle-t-on un jeune cerf mâle d'un an, qui porte ses premiers bois ?", o: ["Un daguet", "Un hère", "Un faon"], a: 0, e: "Le daguet a entre 1 et 2 ans. Ses premiers bois, tout simples, s'appellent les dagues." },
+      { q: "Qu'est-ce qu'un hère ?", o: ["Un vieux cerf", "Un jeune mâle de 6 mois à 1 an, sans bois", "Une jeune biche"], a: 1, e: "Entre le faon et le daguet, le jeune mâle est un hère : ses bois n'ont pas encore poussé." },
+      { q: "À quoi ressemblent les dagues ?", o: ["À de grands bois à dix pointes", "À deux pointes simples, sans branches", "À de petites cornes qui restent toute la vie"], a: 1, e: "Les dagues sont les premiers bois : deux tiges droites, qui tombent au printemps suivant." }
     ]
   },
 
@@ -3073,7 +3086,8 @@ var FUN = {
   ],
   "cerf": [
     "Seul le mâle porte des bois, et il les perd chaque fin d'hiver.",
-    "Les bois tombés au sol sont grignotés par des rongeurs : une vraie source de calcium."
+    "Les bois tombés au sol sont grignotés par des rongeurs : une vraie source de calcium.",
+    "Un cerf d'un an s'appelle un daguet : ses premiers bois sont deux pointes toutes droites, les dagues."
   ],
   "herisson": [
     "Ne lui donne jamais de lait : il ne le digère pas ! De l'eau, c'est parfait.",
@@ -3633,6 +3647,11 @@ var SEEN_BADGES = [
   { label: "Fermier en herbe", desc: "Tout voir à la fermette", test: function (seen) { return zoneSeen(seen, "ferme"); } },
   { label: "Seigneur des airs", desc: "Tout voir dans la grande volière", test: function (seen) { return zoneSeen(seen, "voliere"); } }
 ];
+var TRACE_BADGES = [
+  { label: "Apprenti pisteur", desc: "Reconnaître 5 indices dans la clé des traces", n: 5 },
+  { label: "Maître pisteur", desc: "Reconnaître tous les indices de la clé des traces", all: true }
+];
+function earnedTraceBadges(found) { return TRACE_BADGES.filter(function (b) { return found.length >= (b.all ? TRACES.length : b.n); }).map(function (b) { return b.label; }); }
 function zoneSeen(seen, key) { var z = ANIMALS.filter(function (a) { return a.sector === key; }); return z.length > 0 && z.every(function (a) { return seen.indexOf(a.id) >= 0; }); }
 function earnedSeenBadges(seen) { return SEEN_BADGES.filter(function (b) { return b.test(seen); }).map(function (b) { return b.label; }); }
 var CONFETTI = [];
@@ -4126,7 +4145,7 @@ class Component extends DCLogic {
     space = this.spaceOf(r.view, r.nat ? "nat" : space);
     var d0 = revDeck("all", "");
     this.state = { space: space, revTheme: "all", revSp: "", revDeck: d0.deck, revPool: d0.pool, revPos: 0, revFlip: false, revKnown: 0, revCount: d0.deck.length, view: r.view, seen: saved.seen || [], qGoodAll: saved.goodAll || 0, qNewBadge: "", sector: "all", spot: 24, answers: {}, funIdx: Math.floor(Math.random() * FUN_LIST.length),
-      traceCat: "all", traceAns: {}, statSort: "name", natTab: "sp", moreOpen: false, carnetZone: "all", badgesOpen: false, qPhase: "setup", qList: [], qI: 0, qLabel: "", qKind: "global", qArg: "", qq: null, qGood: 0, qTotal: 0, qStreak: 0, qBest: saved.best || 0 };
+      traceCat: "all", traceAns: {}, traceI: 0, traceFound: saved.traces || [], statSort: "name", natTab: "sp", moreOpen: false, carnetZone: "all", badgesOpen: false, qPhase: "setup", qList: [], qI: 0, qLabel: "", qKind: "global", qArg: "", qq: null, qGood: 0, qTotal: 0, qStreak: 0, qBest: saved.best || 0 };
   }
   // Adresses : #lynx (fiche), #pensionnaires, #chiffres, #quiz, #plan ; ?mode=nat pour le mode naturaliste.
   readRoute() {
@@ -4158,7 +4177,7 @@ class Component extends DCLogic {
   save(patch) {
     this.setState(patch);
     var st = Object.assign({}, this.state, patch);
-    try { window.localStorage.setItem("garenne-carnet", JSON.stringify({ seen: st.seen, best: st.qBest, goodAll: st.qGoodAll })); } catch (e) {}
+    try { window.localStorage.setItem("garenne-carnet", JSON.stringify({ seen: st.seen, best: st.qBest, goodAll: st.qGoodAll, traces: st.traceFound })); } catch (e) {}
   }
   toggleSeen(id) {
     var self = this;
@@ -4291,7 +4310,7 @@ class Component extends DCLogic {
       ],
       natPark: (raw.nat || []).filter(parkItem), hasProgram: !!program, program: program ? program.d : "",
       observeNat: OBSERVE[fid] || "", hasObserveNat: !!OBSERVE[fid], noIndivNat: indivCards.length === 0,
-      name: raw.name, latin: raw.latin, tagline: raw.tagline,
+      name: raw.name, latin: natF ? raw.latin : "", tagline: raw.tagline,
       sector: raw.sector || sectorLabel(animal.sector),
       meet: raw.meet || ("À La Garenne : " + (animal.nick ? animal.nick + ", " : "") + (spotInfo ? "n° " + spotN + " sur le plan (" + spotInfo.label + ")" : sectorLabel(animal.sector).toLowerCase())),
       img: raw.img || animal.img, imgAlt: raw.imgAlt || (animal.name + " à La Garenne"), pos: POS[fid] || "50% 50%",
@@ -4309,6 +4328,10 @@ class Component extends DCLogic {
       hasSpot: !!spotInfo, noSpot: !spotInfo,
       showOnMap: function () { self.setState({ spot: spotN }); self.go("home", "plan"); },
       id: raw.id.map(function (r) {
+        if (natF || !/Liste rouge/.test(r.note || "")) return r;
+        var bits = r.note.split(" · ").filter(function (x) { return !/Liste rouge/.test(x); });
+        return { k: r.k, v: r.v, note: bits.join(" · ") };
+      }).map(function (r) {
         var s2 = STATS[fid];
         if (!s2) return r;
         if (/^Poids/.test(r.k)) return { k: r.k, v: fmtWeight(s2.weight), note: s2.weightNote || r.note };
@@ -4327,7 +4350,7 @@ class Component extends DCLogic {
       moreLabel: st.space === "nat" ? "Écologie et statut" : "Le savais-tu ?",
       revise: function () { self.startRev("all", fid); self.go("reviser"); },
       jumpFun: function () { var el = document.getElementById("fiche-fun"); if (el) el.scrollIntoView({ behavior: "smooth" }); },
-      jumpMore: function () { var el = document.getElementById("fiche-more"); if (el) el.scrollIntoView({ behavior: "smooth" }); },
+      jumpMore: function () { var el = document.getElementById("fiche-more"); if (el) { if ("open" in el) el.open = true; el.scrollIntoView({ behavior: "smooth" }); } },
       jumpQuiz: function () { var el = document.getElementById("fiche-quiz"); if (el) el.scrollIntoView({ behavior: "smooth" }); },
       links: (function () {
         var cls = (animal.cls || "");
@@ -4544,7 +4567,9 @@ class Component extends DCLogic {
     var quizEarned = earnedQuizBadges(st.qBest, st.qGoodAll);
     var seenEarned = earnedSeenBadges(st.seen);
     var badgeDefs = SEEN_BADGES.map(function (b) { return { label: b.label, desc: b.desc, ok: seenEarned.indexOf(b.label) >= 0 }; })
-      .concat(QUIZ_BADGES.map(function (b) { return { label: b.label, desc: b.desc, ok: quizEarned.indexOf(b.label) >= 0 }; }));
+      .concat(QUIZ_BADGES.map(function (b) { return { label: b.label, desc: b.desc, ok: quizEarned.indexOf(b.label) >= 0 }; }))
+      .concat(TRACE_BADGES.map(function (b) { return { label: b.label, desc: b.desc, ok: earnedTraceBadges(st.traceFound).indexOf(b.label) >= 0 }; }));
+    var nextBadge = badgeDefs.filter(function (b) { return !b.ok; })[0];
     var MEDALS = ["#E8A33D", "#9FCCB0", "#F3C46B", "#C9A27A", "#7FB3D5", "#E38B7A"];
     var badges = badgeDefs.map(function (b, i) {
       return { label: b.label, desc: b.desc,
@@ -4612,13 +4637,23 @@ class Component extends DCLogic {
     var tChip = function (on) { return "border-radius: 999px; padding: 10px 16px; min-height: 44px; font-size: 15px; font-weight: 700; border: 2px solid #111C1C; " + (on ? "background: #111C1C; color: #FFFFFF;" : "background: #FFFFFF; color: #111C1C;"); };
     var traceCats = TRACE_CATS.map(function (c) {
       var on = st.traceCat === c.key;
-      return { label: c.label, pressed: on ? "true" : "false", style: tChip(on), pick: function () { self.setState({ traceCat: c.key }); } };
+      return { label: c.label, pressed: on ? "true" : "false", style: tChip(on), pick: function () { self.setState({ traceCat: c.key, traceI: 0 }); } };
     });
     var traceCards = TRACES.filter(function (t) { return st.traceCat === "all" || t.cat === st.traceCat; }).map(function (t) {
       var a = ANIMALS.filter(function (x) { return x.id === t.animal; })[0];
       var picked = st.traceAns[t.id], open = !!picked, good = picked === t.animal;
       var kind = TRACE_CATS.filter(function (c) { return c.key === t.cat; })[0].kind;
-      var setAns = function (v) { var o = Object.assign({}, self.state.traceAns); if (v) o[t.id] = v; else delete o[t.id]; self.setState({ traceAns: o }); };
+      var setAns = function (v) {
+        var o = Object.assign({}, self.state.traceAns); if (v) o[t.id] = v; else delete o[t.id];
+        var found = self.state.traceFound, patch = { traceAns: o };
+        if (v === t.animal && found.indexOf(t.id) < 0) {
+          var nf = found.concat([t.id]), before = earnedTraceBadges(found);
+          var fresh = earnedTraceBadges(nf).filter(function (b) { return before.indexOf(b) < 0; });
+          patch.traceFound = nf; patch.toast = fresh.length ? fresh[fresh.length - 1] : "";
+          if (fresh.length) setTimeout(function () { self.setState({ toast: "" }); }, 3300);
+        }
+        self.save(patch);
+      };
       var options = t.options.map(function (id) {
         var name = ANIMALS.filter(function (x) { return x.id === id; })[0].name, right = id === t.animal, mine = picked === id;
         var look = !open ? "background: #FFFFFF; color: #111C1C; border: 2px solid #111C1C;" : right ? "background: #3F7D58; color: #FFFFFF; border: 2px solid #3F7D58;" : mine ? "background: #F7D9D3; color: #7A1F12; border: 2px solid #B4321F;" : "background: #F3F1EA; color: #6B7280; border: 2px solid #D8D4C8;";
@@ -4632,6 +4667,10 @@ class Component extends DCLogic {
         retry: function () { setAns(null); },
         goFiche: function () { self.go(t.animal); } };
     });
+
+    var traceTotal = traceCards.length, traceI = Math.min(st.traceI || 0, Math.max(0, traceTotal - 1));
+    traceCards = traceCards.slice(traceI, traceI + 1);
+    var tNav = function (on, main) { return "border-radius: 999px; padding: 10px 16px; min-height: 48px; font-size: 15px; font-weight: 700; border: 2px solid #111C1C; " + (!on ? "background: #F3F1EA; color: #9AA1AB; border-color: #D8D4C8;" : main ? "background: #111C1C; color: #FFFFFF;" : "background: #FFFFFF; color: #111C1C;"); };
 
     // ----- espaces : accueil à deux cartes, navigation, espace naturaliste -----
     var imgOf = function (id) { return animalById(id).img; };
@@ -4721,14 +4760,19 @@ class Component extends DCLogic {
       goStart: function () { self.go("start"); },
       goBack: function () { self.go(isNatSpace ? "nat" : "home"); }, backLabel: isNatSpace ? "Toutes les espèces" : "Tous les animaux",
       traceCats: traceCats, traceCards: traceCards,
+      tracePos: "Indice " + (traceI + 1) + " sur " + traceTotal,
+      tracePrev: function () { if (traceI > 0) self.setState({ traceI: traceI - 1 }); }, tracePrevStyle: tNav(traceI > 0, false),
+      traceNext: function () { if (traceI < traceTotal - 1) self.setState({ traceI: traceI + 1 }); }, traceNextStyle: tNav(traceI < traceTotal - 1, true),
       traceScore: (function () { var n = TRACES.filter(function (t) { return st.traceAns[t.id] === t.animal; }).length, d = Object.keys(st.traceAns).length; return d ? n + " bonne" + (n > 1 ? "s" : "") + " réponse" + (n > 1 ? "s" : "") + " sur " + d + " · " + TRACES.length + " indices à découvrir" : TRACES.length + " indices à découvrir : à toi de jouer !"; })(), isTraces: st.view === "traces", navTraces: st.view === "traces" ? "page" : "false", navTracesStyle: navBtn(st.view === "traces"),
       goTraces: function () { self.go("traces"); },
       carnetZones: carnetZones, badgesOpen: !!st.badgesOpen, badgesOpenAttr: st.badgesOpen ? "true" : "false", badgesToggleLabel: st.badgesOpen ? "Replier ▲" : "Voir ▼",
       toggleBadges: function () { self.setState({ badgesOpen: !self.state.badgesOpen }); },
+      nextBadge: nextBadge ? "prochain : " + nextBadge.label + " (" + lc(nextBadge.desc) + ")" : "tous gagnés, bravo !",
+      showBadges: function () { self.setState({ badgesOpen: true }); setTimeout(function () { var el = document.getElementById("badges"); if (el) el.scrollIntoView({ behavior: "smooth" }); }, 60); },
       tabs: tabs, hasToast: !!st.toast, toast: st.toast || "", confetti: CONFETTI,
       seenCount: seenCount, seenPct: seenPct, seenBar: "height: 100%; background: #E8A33D; border-radius: 999px; width: " + seenPct + "%;",
       badges: badges, badgeCount: badgeDefs.filter(function (b) { return b.ok; }).length, badgeTotal: badgeDefs.length, stamps: stamps,
-      resetCarnet: function () { var ok = true; try { ok = window.confirm("Effacer les animaux vus et les badges ?"); } catch (e) {} if (ok) self.save({ seen: [], qBest: 0, qGoodAll: 0 }); },
+      resetCarnet: function () { var ok = true; try { ok = window.confirm("Effacer les animaux vus et les badges ?"); } catch (e) {} if (ok) self.save({ seen: [], qBest: 0, qGoodAll: 0, traceFound: [], traceAns: {} }); },
       isCarnet: st.view === "carnet", navCarnet: st.view === "carnet" ? "page" : "false", navCarnetStyle: navBtn(st.view === "carnet"),
       goCarnet: function () { self.go("carnet"); },
       goAnimals: function () { self.go("home", "animaux"); },
